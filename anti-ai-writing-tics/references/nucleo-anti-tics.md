@@ -60,6 +60,9 @@ result —silence” unless the tone and rarity of the device justify them.
 Reserve “not X, but rather Y” for a conceptual correction in which both terms
 matter. Also count variants such as “it's not X; it's Y,” “rather than X, Y,”
 and chains of three contrasts. Keep the total to roughly one or two per section.
+Panopticon's semicolon and sentence-opening “rather than” patterns are
+heuristic: they can under- or over-fire on unrelated fact pairs and fronted
+preference statements, so treat them as review signals rather than proof.
 
 ### Complete reformulation menu
 

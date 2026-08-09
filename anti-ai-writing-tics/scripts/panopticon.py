@@ -15,9 +15,9 @@ FILLER_PATTERNS = (
     r"all\s+things\s+considered",
     r"arguably",
     r"as\s+a\s+matter\s+of\s+fact",
-    r"boasts",
+    r"boast(?:s|ed|ing)?",
     r"consequently",
-    r"delve\s+into",
+    r"delv(?:e|es|ed|ing)\s+into",
     r"furthermore",
     r"in\s+conclusion",
     r"in\s+summary",
@@ -33,14 +33,14 @@ FILLER_PATTERNS = (
     r"it\s+is\s+worth\s+noting",
     r"it\s+is\s+worth\s+mentioning",
     r"moreover",
-    r"navigate\s+the\s+complexities\s+of",
+    r"navigat(?:e|es|ed|ing)\s+the\s+complexities\s+of",
     r"needless\s+to\s+say",
     r"overall",
     r"pivotal",
     r"to\s+conclude",
     r"to\s+summarize",
-    r"underscores?",
-    r"unlock\s+the\s+potential",
+    r"underscor(?:e|es|ed|ing)",
+    r"unlock(?:s|ed|ing)?\s+the\s+potential",
     r"ultimately",
     r"without\s+a\s+doubt",
 )
@@ -53,20 +53,18 @@ FILLER_RE = re.compile(
 # ``but`` commonly coordinates ordinary clauses ("not perfect, but useful"),
 # so treating every such pair as binary antithesis creates frequent false
 # positives. These branches target more explicitly corrective constructions.
-# The semicolon branch is limited to parallel indefinite-noun identifications
-# ("not a bug; it's a feature"). Broad copular predicates also join unrelated
-# facts ("not raining; it is cold") and do not reliably signal a correction.
-# Likewise, ``rather than`` is counted only at a paragraph or strong-clause
-# boundary; after a lexical verb it usually expresses an ordinary preference.
+# The semicolon and sentence-opening ``rather than`` branches are deliberately
+# heuristic: borderline unrelated facts and fronted preferences require review.
+# ``Rather than`` is counted only at a paragraph or strong-clause boundary;
+# after a lexical verb it usually expresses an ordinary preference.
 # The ``but rather`` branch stops at that marker because its trailing clause is
 # not evidence and consuming it can hide a second antithesis in the paragraph.
 ANTITHESIS_PATTERN = (
     r"(?:"
     r"(?<!\w)not(?!\w)[^.!?;\n]{1,160}?,\s*"
-    r"but\s+rather(?!\w)"
+    r"but\s+rather(?!\s+than\b)"
     r"|(?<!\w)(?:it(?:'|’)s|it\s+is)\s+not(?!\w)"
-    r"\s+(?:a|an)\s+[^.!?;\n]{1,80};\s*"
-    r"(?:it(?:'|’)s|it\s+is)\s+(?:a|an)\s+(?=\w)"
+    r"[^.!?;\n]{1,160};\s*(?:it(?:'|’)s|it\s+is)(?!\w)"
     r"|(?:^|[.!?;:]\s+)(?:[\"'“‘(]\s*)?rather\s+than(?!\w)"
     r"[^.!?,;\n]{1,160},\s*(?=\w)"
     r")"

@@ -177,7 +177,9 @@ Review only the paragraphs printed. Do not mechanically pursue zero colons or
 zero em dashes; evaluate their density and function within the section. A
 successful run returns code 0 even when it reports findings and prints nothing
 when the text is clean. The script excludes headings; review colons in titles
-manually alongside the rest of the section.
+manually alongside the rest of the section. Its semicolon and sentence-opening
+antithesis matches are heuristic and can under- or over-fire on borderline
+cases, so they remain signals rather than gates.
 
 ## Per-section completion criteria
 

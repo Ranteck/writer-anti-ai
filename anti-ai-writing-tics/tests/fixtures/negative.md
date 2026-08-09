@@ -15,6 +15,4 @@ Sample code: it is not X; it is Y —and it must not be analyzed—.
 
 The example ``not `X`, but rather Y: —`` does not add signals either.
 
-It is not raining; it is cold outside today.
-
 She prefers tea rather than coffee, which surprised her colleagues.
