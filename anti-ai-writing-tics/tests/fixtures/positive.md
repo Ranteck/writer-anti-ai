@@ -20,3 +20,11 @@ It is not an exception; it is a consequence of the method.
 Rather than a flaw, this was a deliberate decision.
 
 See (https://example.com): an important conclusion follows.
+
+The report boasts impressive numbers without identifying the baseline.
+
+The next section will delve into the surviving correspondence.
+
+This framework claims to unlock the potential of the archive.
+
+It was not a rupture, but rather an adjustment, and not a coincidence, but rather a deliberate choice.

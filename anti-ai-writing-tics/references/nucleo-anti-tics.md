@@ -148,12 +148,15 @@ Apply a zero allowance except during explicit metalinguistic analysis:
 - all things considered
 - arguably
 - as a matter of fact
+- boasts
 - consequently
+- delve into
 - furthermore
 - in conclusion
 - in summary
 - in this context
 - in this sense
+- in today's fast-paced world
 - it's crucial to note
 - it's important to note
 - it's worth noting
@@ -163,10 +166,14 @@ Apply a zero allowance except during explicit metalinguistic analysis:
 - it is worth noting
 - it is worth mentioning
 - moreover
+- navigate the complexities of
 - needless to say
 - overall
+- pivotal
 - to conclude
 - to summarize
+- underscore / underscores
+- unlock the potential
 - ultimately
 - without a doubt
 

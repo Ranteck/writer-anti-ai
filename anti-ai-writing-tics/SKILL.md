@@ -91,12 +91,14 @@ ellipsis, or a genuine reformulation.
 ### Apply a zero allowance to filler phrases
 
 Remove “additionally,” “all things considered,” “arguably,” “as a matter of
-fact,” “consequently,” “furthermore,” “in conclusion,” “in summary,” “in this
-context,” “in this sense,” “it's crucial to note,” “it's important to note,”
-“it's worth noting,” “it's worth mentioning,” “moreover,” “needless to say,”
-“overall,” “to conclude,” “to summarize,” “ultimately,” and “without a doubt.”
-This list includes the equivalent forms written with “it is.” Allow them only
-when they are the explicit object of analysis.
+fact,” “boasts,” “consequently,” “delve into,” “furthermore,” “in conclusion,”
+“in summary,” “in this context,” “in this sense,” “in today's fast-paced
+world,” “it's crucial to note,” “it's important to note,” “it's worth noting,”
+“it's worth mentioning,” “moreover,” “navigate the complexities of,” “needless
+to say,” “overall,” “pivotal,” “to conclude,” “to summarize,” “underscore” or
+“underscores,” “unlock the potential,” “ultimately,” and “without a doubt.” This
+list includes the equivalent forms written with “it is.” Allow them only when
+they are the explicit object of analysis.
 
 Do not replace one filler phrase with another. Reconstruct the concrete
 relationship between sentences: cause, contrast, continuity, example,
