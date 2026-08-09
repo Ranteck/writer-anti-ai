@@ -16,6 +16,11 @@ una función y retirar los que sólo simulan énfasis.
 
 ## Puntuación con función
 
+Usar como regla predeterminada más de dos apariciones combinadas de raya y dos
+puntos con función conectora dentro de una sección como señal para revisar y
+reformular. Excluir del umbral enumeraciones necesarias y citas. Ajustarlo según
+la extensión y el género; no tratarlo como un límite absoluto.
+
 ### Dos puntos
 
 Conservar los dos puntos para una expansión anunciada de verdad, una enumeración
@@ -30,9 +35,10 @@ Antes: El corpus contiene tres clases: cartas, actas y notas de campo.
 Después: El corpus contiene tres clases: cartas, actas y notas de campo.
 ```
 
-El segundo caso justifica el signo porque presenta una lista cerrada. Revisar en
-conjunto títulos con dos puntos, frases introductorias y explicaciones internas;
-todos consumen atención dentro de la misma sección.
+El segundo caso justifica el signo porque presenta una lista cerrada. El
+panopticon excluye los encabezados de su conteo automatizado. Revisar manualmente
+los dos puntos de los títulos junto con las frases introductorias y explicaciones
+internas de la misma sección.
 
 ### Rayas
 

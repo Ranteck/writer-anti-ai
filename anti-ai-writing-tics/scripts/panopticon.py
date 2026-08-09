@@ -42,12 +42,35 @@ FILLER_RE = re.compile(
     r"(?<!\w)(?:" + "|".join(FILLER_PATTERNS) + r")(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
+# "Sino" can also be a noun; this heuristic avoids treating an immediately
+# determined noun ("su sino", "el sino") as a binary antithesis signal.
+SINO_NOT_IMMEDIATELY_DETERMINED = (
+    r"(?<!\bsu\s)(?<!\bmi\s)(?<!\btu\s)"
+    r"(?<!\bnuestro\s)(?<!\bnuestra\s)"
+    r"(?<!\bvuestro\s)(?<!\bvuestra\s)"
+    r"(?<!\bel\s)(?<!\bla\s)(?<!\blos\s)(?<!\blas\s)"
+    r"(?<!\w)sino(?!\w)"
+)
+NO_SINO_PATTERN = (
+    r"(?:"
+    r"(?<!\w)no(?!\w)"
+    r"[^.!?;\n]{0,160}?"
+    + SINO_NOT_IMMEDIATELY_DETERMINED
+    + r"|(?<!\w)no\s+es(?!\w)[^.!?;\n]{1,160};\s*es(?!\w)"
+    + r")"
+)
 NO_SINO_RE = re.compile(
-    r"(?<!\w)no(?!\w)[^.!?;\n]{0,160}?(?<!\w)sino(?!\w)",
+    NO_SINO_PATTERN,
     re.IGNORECASE | re.UNICODE,
 )
 HEADER_RE = re.compile(r"^\s*#")
 FOOTNOTE_RE = re.compile(r"^\s*\[\^")
+FENCE_RE = re.compile(r"^\s*```")
+MARKDOWN_LINK_RE = re.compile(
+    r"!?\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)"
+)
+RAW_URL_RE = re.compile(r"\bhttps?://[^\s<]+", re.IGNORECASE)
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 
 
 @dataclass(frozen=True)
@@ -107,6 +130,28 @@ def source_blocks(lines: list[str]) -> list[list[tuple[int, str]]]:
     return blocks
 
 
+def strip_fenced_code_blocks(text: str) -> str:
+    """Remove triple-backtick blocks while preserving surrounding line breaks."""
+    visible_lines: list[str] = []
+    inside_fence = False
+    for line in text.splitlines(keepends=True):
+        if FENCE_RE.match(line):
+            inside_fence = not inside_fence
+            visible_lines.append("\n" if line.endswith("\n") else "")
+        elif inside_fence:
+            visible_lines.append("\n" if line.endswith("\n") else "")
+        else:
+            visible_lines.append(line)
+    return "".join(visible_lines)
+
+
+def visible_markdown_text(text: str) -> str:
+    """Keep prose visible to a reader, not code or link destinations."""
+    without_destinations = MARKDOWN_LINK_RE.sub(r"\1", text)
+    without_urls = RAW_URL_RE.sub("", without_destinations)
+    return INLINE_CODE_RE.sub("", without_urls)
+
+
 def content_paragraphs(text: str) -> list[Paragraph]:
     lines = text.splitlines()
     frontmatter = frontmatter_line_indexes(lines)
@@ -121,6 +166,7 @@ def content_paragraphs(text: str) -> list[Paragraph]:
             and not FOOTNOTE_RE.match(line)
         ]
         normalized = " ".join(" ".join(included).split())
+        normalized = " ".join(visible_markdown_text(normalized).split())
         if normalized:
             paragraphs.append(Paragraph(paragraph_index, normalized))
 
@@ -163,7 +209,7 @@ def main() -> int:
         print(f"panopticon: {error}", file=sys.stderr)
         return 2
 
-    paragraphs = content_paragraphs(text)
+    paragraphs = content_paragraphs(strip_fenced_code_blocks(text))
     if args.section_only is not None:
         paragraphs = paragraphs[-args.section_only :]
 
@@ -176,4 +222,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

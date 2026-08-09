@@ -8,9 +8,11 @@ texto en una sucesión de nombres y glosas.
 
 Hacer avanzar primero la afirmación del texto y colocar la fuente en el punto
 exacto que respalda. Mantener, como orientación, las menciones explícitas de
-autores dentro del 10-15 % del texto. Relajar ese rango sólo en estados del arte,
-reseñas bibliográficas o comparaciones cuya materia sean las posiciones de los
-autores.
+autores dentro del 10-15 % del texto. Medir esa proporción como las oraciones —o
+unidades equivalentes en listas— dedicadas principalmente a atribuir una idea a
+un autor sobre el total de oraciones de la sección o capítulo, no como porcentaje
+de palabras sueltas. Relajar ese rango sólo en estados del arte, reseñas
+bibliográficas o comparaciones cuya materia sean las posiciones de los autores.
 
 Preferir la cita muda:
 

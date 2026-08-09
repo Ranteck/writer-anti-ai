@@ -47,6 +47,11 @@ el cupo en cada párrafo ni insertar una raya para dar énfasis automático a to
 aclaración. Preferir punto, coma, paréntesis o una oración nueva cuando expresen
 mejor la relación lógica.
 
+Usar como regla predeterminada más de dos apariciones combinadas de raya y dos
+puntos con función conectora dentro de una sección como señal para revisar y
+reformular. No contar en ese umbral enumeraciones necesarias ni citas. Ajustarlo
+según la extensión y el género; es una señal editorial, no un límite absoluto.
+
 Evitar secuencias que conviertan cada párrafo en anuncio y explicación:
 
 ```text
@@ -123,10 +128,10 @@ Leer `references/perfil-de-voz.md` siempre que este submódulo se active.
 
 ### Marcado de revisión
 
-Activar cuando el usuario pida cambios visibles, trabaje en Obsidian o prefiera
-aprobar ediciones. Envolver inserciones en `==resaltado==`. Para una
-reformulación, colocar el original en un callout colapsado y la versión nueva
-debajo:
+Activar cuando el usuario solicite seguimiento de cambios o prefiera aprobar
+ediciones, o cuando el destino sea un renderizador compatible con
+`==resaltado==`. Envolver inserciones en `==resaltado==`. Para una reformulación,
+colocar el original en un callout colapsado y la versión nueva debajo:
 
 ```markdown
 > [!quote]- Antes
@@ -161,13 +166,15 @@ Interpretar una salida como:
 Revisar únicamente los párrafos impresos. No perseguir cero dos puntos o cero
 rayas de manera mecánica; evaluar densidad y función dentro de la sección. Una
 ejecución correcta devuelve código 0 incluso con hallazgos y no imprime nada si
-el texto está limpio.
+el texto está limpio. El script excluye los encabezados: revisar manualmente los
+dos puntos de los títulos junto con el resto de la sección.
 
 ## Criterios de cierre por sección
 
 - Confirmar que el argumento avanza sin anuncios vacíos ni cierre epigramático
   automático.
-- Revisar el cupo conjunto de rayas y dos puntos a escala de sección.
+- Revisar si hay más de dos rayas y dos puntos conectores combinados por sección,
+  sin contar enumeraciones ni citas, y ajustar ese umbral orientativo al género.
 - Mantener como máximo una o dos antítesis binarias justificadas.
 - Ajustar certeza y modalidad a la evidencia disponible.
 - Eliminar muletillas de la lista negra y repeticiones nominales contiguas.
