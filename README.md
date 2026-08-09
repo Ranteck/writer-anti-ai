@@ -89,9 +89,9 @@ python3 anti-ai-writing-tics/scripts/panopticon.py --section-only N documento.md
 Cada línea señala un párrafo que merece revisión y muestra los conteos por
 categoría. Los hallazgos orientan una lectura editorial y no actúan como gate.
 Una ejecución válida devuelve código 0 aunque encuentre señales. El código 2 se
-reserva para un archivo inexistente o con una extensión distinta de `.md` y
-`.txt`. Los encabezados quedan fuera del conteo automático y requieren revisión
-manual.
+reserva para cualquier error al leer el archivo, incluidos los casos en que no
+existe, tiene una extensión inválida o no se puede leer o decodificar. Los
+encabezados quedan fuera del conteo automático y requieren revisión manual.
 
 ## Tests
 
