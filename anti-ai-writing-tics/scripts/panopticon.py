@@ -56,7 +56,8 @@ NO_SINO_PATTERN = (
     r"(?<!\w)no(?!\w)"
     r"[^.!?;\n]{0,160}?"
     + SINO_NOT_IMMEDIATELY_DETERMINED
-    + r"|(?<!\w)no\s+es(?!\w)[^.!?;\n]{1,160};\s*es(?!\w)"
+    + r"|(?<!\w)no\s+es(?!\w)[^.!?;\n]{1,160};\s*"
+    + r"es(?!\w)(?!\s+(?:decir|que)(?!\w))"
     + r")"
 )
 NO_SINO_RE = re.compile(
@@ -69,8 +70,10 @@ FENCE_RE = re.compile(r"^\s*```")
 MARKDOWN_LINK_RE = re.compile(
     r"!?\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)"
 )
-RAW_URL_RE = re.compile(r"\bhttps?://[^\s<]+", re.IGNORECASE)
-INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+RAW_URL_RE = re.compile(r"\bhttps?://[^\s<>]+", re.IGNORECASE)
+URL_TRAILING_PUNCTUATION = ":;,.!?"
+URL_CLOSING_DELIMITERS = {")": "(", "]": "["}
+INLINE_CODE_RE = re.compile(r"``[^\n]*?``|`[^`\n]*`")
 
 
 @dataclass(frozen=True)
@@ -148,8 +151,26 @@ def strip_fenced_code_blocks(text: str) -> str:
 def visible_markdown_text(text: str) -> str:
     """Keep prose visible to a reader, not code or link destinations."""
     without_destinations = MARKDOWN_LINK_RE.sub(r"\1", text)
-    without_urls = RAW_URL_RE.sub("", without_destinations)
+    without_urls = RAW_URL_RE.sub(preserve_url_trailing_punctuation, without_destinations)
     return INLINE_CODE_RE.sub("", without_urls)
+
+
+def preserve_url_trailing_punctuation(match: re.Match[str]) -> str:
+    """Discard a raw URL but return adjacent closing prose punctuation."""
+    raw_url = match.group(0)
+    trailing_start = len(raw_url)
+    while trailing_start:
+        final_char = raw_url[trailing_start - 1]
+        if final_char in URL_TRAILING_PUNCTUATION:
+            trailing_start -= 1
+            continue
+        opener = URL_CLOSING_DELIMITERS.get(final_char)
+        candidate = raw_url[:trailing_start]
+        if opener is not None and candidate.count(final_char) > candidate.count(opener):
+            trailing_start -= 1
+            continue
+        break
+    return raw_url[trailing_start:]
 
 
 def content_paragraphs(text: str) -> list[Paragraph]:

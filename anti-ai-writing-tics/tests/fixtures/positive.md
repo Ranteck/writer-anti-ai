@@ -13,6 +13,8 @@ En definitiva, la tercera muestra permite revisar otra muletilla.
 
 [^1]: Nota con dos puntos: tampoco debe contarse.
 
+No es un dato menor; es decir, conviene revisarlo.
+
 No es una excepción; es una consecuencia del método.
 
 No fue su sino, sino su decisión.
