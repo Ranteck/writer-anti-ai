@@ -16,3 +16,5 @@ Sample code: it is not X; it is Y —and it must not be analyzed—.
 The example ``not `X`, but rather Y: —`` does not add signals either.
 
 She prefers tea rather than coffee, which surprised her colleagues.
+
+She did not order tea, but rather than wait for coffee, she left the cafe.

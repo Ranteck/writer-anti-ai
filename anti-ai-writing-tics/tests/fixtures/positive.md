@@ -28,3 +28,7 @@ The next section will delve into the surviving correspondence.
 This framework claims to unlock the potential of the archive.
 
 It was not a rupture, but rather an adjustment, and not a coincidence, but rather a deliberate choice.
+
+It is not negligence; it is strategy.
+
+Her findings underscored a pattern nobody had previously described.
