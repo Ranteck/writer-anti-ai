@@ -1,106 +1,110 @@
 # Anti-AI Writing Tics
 
-Skill para mejorar prosa académica y ensayística, incluidos papers, informes,
-briefs, borradores y notas largas, mediante la revisión de tics reconocibles de
-texto generado por IA. Es una herramienta de calidad editorial para prosa propia
-y no promete evadir detectores.
+A skill for improving academic and essayistic prose, including papers, reports,
+briefs, drafts, and long notes, by reviewing recognizable tics associated with
+AI-generated text. It is an editorial quality tool for original prose and does
+not promise detector evasion.
 
-## Instalación
+## Installation
 
 ```bash
 cp -r anti-ai-writing-tics ~/.claude/skills/
 ```
 
-La skill queda activa en la siguiente sesión de Claude Code. No tiene
-dependencias externas y usa únicamente la biblioteca estándar de Python 3.
+The skill becomes active in the next Claude Code session. It has no external
+dependencies and uses only the Python 3 standard library.
 
-## Cuándo se activa
+## When it activates
 
-Se activa al redactar o editar prosa académica, ensayística o extensa. También
-interviene en pedidos de reescritura, mejora de tono, una voz más humana o
-reducción de rasgos asociados con escritura generada por IA.
+It activates when writing or editing academic, essayistic, or other long-form
+prose. It also applies to requests for rewrites, tone improvements, a more human
+voice, or fewer traits associated with AI-generated writing.
 
-## Reglas que aplica
+## Rules it applies
 
-El núcleo permanece activo en cada trabajo.
+The core remains active for every task.
 
-- Revisa por sección la puntuación con función conectora. Más de dos rayas y dos
-  puntos combinados son una señal para evaluar su función.
-- Reserva las antítesis binarias para uno o dos contrastes justificados por
-  sección.
-- Ajusta la certeza de cada afirmación a la evidencia disponible y elimina el
-  andamiaje autorreferencial.
-- Aplica cupo cero a las muletillas incluidas en la lista negra.
+- It reviews punctuation with a connective function by section. More than two
+  combined em dashes and colons are a signal to evaluate their function.
+- It reserves binary antitheses for one or two justified contrasts per section.
+- It matches the certainty of each claim to the available evidence and removes
+  self-referential scaffolding.
+- It applies a zero allowance to blacklisted filler phrases.
 
-Tres submódulos se cargan cuando el texto los necesita.
+Three submodules load when the text needs them.
 
-- Citas académicas para integrar fuentes, atribuir conceptos y marcar datos que
-  requieren verificación.
-- Perfil de voz cuando existe una muestra o una definición explícita del estilo.
-- Marcado de revisión para mostrar inserciones y reformulaciones antes de
-  preparar una versión publicable.
+- Academic citations integrate sources, attribute concepts, and mark details
+  that require verification.
+- Voice profile applies when a sample or an explicit style definition exists.
+- Revision markup displays insertions and reformulations before preparing a
+  publishable version.
 
-## Estructura
+## Structure
 
-- `anti-ai-writing-tics/SKILL.md` define la activación, el flujo operativo y los
-  criterios de cierre.
-- `anti-ai-writing-tics/scripts/panopticon.py` analiza señales visibles por
-  párrafo.
-- `anti-ai-writing-tics/references/nucleo-anti-tics.md` desarrolla las reglas
-  permanentes y la lista negra.
-- `anti-ai-writing-tics/references/citas-academicas.md` guía la integración y
-  verificación de fuentes.
-- `anti-ai-writing-tics/references/perfil-de-voz.md` describe cómo extraer y
-  aplicar un perfil estilístico.
-- `anti-ai-writing-tics/references/marcado-revision.md` establece el protocolo
-  para cambios visibles y su limpieza.
-- `anti-ai-writing-tics/tests/fixtures/positive.md` reúne casos que deben generar
-  hallazgos.
-- `anti-ai-writing-tics/tests/fixtures/negative.md` contiene prosa sin señales
-  detectables.
-- `anti-ai-writing-tics/tests/expected-positive.txt` guarda la salida esperada
-  del fixture positivo.
+- `anti-ai-writing-tics/SKILL.md` defines activation, the operating workflow,
+  and completion criteria.
+- `anti-ai-writing-tics/scripts/panopticon.py` analyzes visible signals by
+  paragraph.
+- `anti-ai-writing-tics/references/nucleo-anti-tics.md` develops the permanent
+  rules and blacklist.
+- `anti-ai-writing-tics/references/citas-academicas.md` guides source integration
+  and verification.
+- `anti-ai-writing-tics/references/perfil-de-voz.md` explains how to extract and
+  apply a stylistic profile.
+- `anti-ai-writing-tics/references/marcado-revision.md` establishes the protocol
+  for visible changes and their cleanup.
+- `anti-ai-writing-tics/tests/fixtures/positive.md` collects cases that should
+  produce findings.
+- `anti-ai-writing-tics/tests/fixtures/negative.md` contains prose with no
+  detectable signals.
+- `anti-ai-writing-tics/tests/expected-positive.txt` stores the expected output
+  for the positive fixture.
 
-## Uso de Panopticon
+## Using Panopticon
 
-Desde la raíz del repositorio, el análisis completo se ejecuta así.
+From the repository root, run the complete analysis as follows.
 
 ```bash
 python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/positive.md
 ```
 
-La salida real para ese archivo es la siguiente.
+The actual output for that file is:
 
 ```text
-¶03  dospuntos:1  raya:2  no-sino:1  muletilla:1  | No era una ruptura, sino un ajuste: el argumento cambió —co…
-¶05  dospuntos:0  raya:0  no-sino:0  muletilla:1  | En definitiva, la tercera muestra permite revisar otra mule…
-¶08  dospuntos:0  raya:0  no-sino:1  muletilla:0  | No es una excepción; es una consecuencia del método.
-¶09  dospuntos:0  raya:0  no-sino:1  muletilla:0  | No fue su sino, sino su decisión.
-¶10  dospuntos:1  raya:0  no-sino:0  muletilla:0  | Ver (): conclusión importante que sigue.
+¶03  colons:1  dashes:2  not-but:1  filler:1  | It was not a rupture, but rather an adjustment: the argumen…
+¶05  colons:0  dashes:0  not-but:0  filler:1  | Ultimately, the third sample provides another filler phrase…
+¶08  colons:0  dashes:0  not-but:1  filler:0  | It is not an exception; it is a consequence of the method.
+¶09  colons:0  dashes:0  not-but:1  filler:0  | Rather than a flaw, this was a deliberate decision.
+¶10  colons:1  dashes:0  not-but:0  filler:0  | See (): an important conclusion follows.
+¶11  colons:0  dashes:0  not-but:0  filler:1  | The report boasts impressive numbers without identifying th…
+¶12  colons:0  dashes:0  not-but:0  filler:1  | The next section will delve into the surviving corresponden…
+¶13  colons:0  dashes:0  not-but:0  filler:1  | This framework claims to unlock the potential of the archiv…
+¶14  colons:0  dashes:0  not-but:2  filler:0  | It was not a rupture, but rather an adjustment, and not a c…
+¶15  colons:0  dashes:0  not-but:1  filler:0  | It is not negligence; it is strategy.
+¶16  colons:0  dashes:0  not-but:0  filler:1  | Her findings underscored a pattern nobody had previously de…
 ```
 
-Para limitar el análisis a los últimos `N` párrafos de contenido, se usa esta
-variante.
+To limit the analysis to the last `N` content paragraphs, use this variant.
 
 ```bash
-python3 anti-ai-writing-tics/scripts/panopticon.py --section-only N documento.md
+python3 anti-ai-writing-tics/scripts/panopticon.py --section-only N document.md
 ```
 
-Cada línea señala un párrafo que merece revisión y muestra los conteos por
-categoría. Los hallazgos orientan una lectura editorial y no actúan como gate.
-Una ejecución válida devuelve código 0 aunque encuentre señales. El código 2 se
-reserva para errores de uso (argumentos inválidos o faltantes) o de lectura del
-archivo (no existe, extensión inválida, no se puede leer o decodificar). Los
-encabezados quedan fuera del conteo automático y requieren revisión manual.
+Each line identifies a paragraph worth reviewing and shows its counts by
+category. Findings guide an editorial reading and do not act as a gate. A valid
+run returns code 0 even when it finds signals. Code 2 is reserved for usage
+errors (invalid or missing arguments) or file-reading errors (the file does not
+exist, has an invalid extension, or cannot be read or decoded). Headings are
+excluded from the automatic count and require manual review.
 
 ## Tests
 
-Los dos fixtures se verifican desde la raíz con estos comandos.
+Verify both fixtures from the repository root with these commands.
 
 ```bash
 diff -u anti-ai-writing-tics/tests/expected-positive.txt <(python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/positive.md)
 test -z "$(python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/negative.md)"
 ```
 
-Ambos terminan con código 0 y no imprimen salida cuando el resultado coincide
-con lo esperado.
+Both commands finish with code 0 and print no output when the result matches the
+expectation.

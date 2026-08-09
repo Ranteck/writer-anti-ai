@@ -2,193 +2,208 @@
 name: anti-ai-writing-tics
 description: >-
   This skill should be used proactively whenever the user asks to write or edit
-  academic, essay, or other long-form prose. It helps write prose that does not
-  sound generic or AI-written, reduce AI writing tics, sound more human, and
-  "escribir sin que se note que es IA" or "reducir tics de IA en la escritura",
-  even when the user does not explicitly request this skill by name.
+  academic, essay, or other long-form prose. It helps produce prose that does
+  not sound generic or AI-written, reduce AI writing tics, and make writing
+  sound more human, even when the user does not explicitly request this skill
+  by name.
 ---
 
 # Anti-AI Writing Tics
 
-Mejorar prosa propia o legítimamente editable sin prometer evasión de detectores.
-Eliminar automatismos reconocibles, preservar la precisión y sostener una voz
-compatible con el propósito del texto.
+Improve original or legitimately editable prose without promising detector
+evasion. Remove recognizable automatisms, preserve precision, and sustain a
+voice suited to the text's purpose.
 
-## Activación y límites
+## Activation and boundaries
 
-Activar el núcleo en toda redacción o edición de prosa académica, ensayística o
-de largo formato. Aplicarlo también ante pedidos como «reescribí este apartado»,
-«mejorá el tono», «hacelo sonar más humano» o «evitá que parezca texto de IA».
+Activate the core whenever writing or editing academic, essayistic, or other
+long-form prose. Apply it as well to requests such as “rewrite this section,”
+“improve the tone,” “make it sound more human,” or “keep it from sounding
+AI-generated.”
 
-Tratar «más humano» como un objetivo editorial: variar decisiones sintácticas,
-eliminar fórmulas prefabricadas y ajustar la fuerza de las afirmaciones. No
-garantizar resultados frente a detectores ni optimizar para engañarlos.
+Treat “more human” as an editorial objective. Vary syntactic choices, remove
+prefabricated formulas, and adjust the strength of claims. Do not guarantee
+results against detectors or optimize text to deceive them.
 
-Rechazar la producción destinada a plagio académico o suplantación. Ofrecer en
-su lugar edición transparente, ayuda para citar, esquema, retroalimentación o
-explicación. Asumir autoría legítima salvo señales claras en contrario.
+Refuse production intended for academic plagiarism or impersonation. Offer
+transparent editing, citation help, outlining, feedback, or explanation instead.
+Assume legitimate authorship unless there are clear signs to the contrary.
 
-## Flujo operativo
+## Operating workflow
 
-1. Identificar género, lector, extensión, tesis y restricciones explícitas.
-2. Determinar si hacen falta citas, perfil de voz o marcado de revisión.
-3. Redactar o editar con el núcleo anti-tics activo desde la primera versión.
-4. Revisar por sección, no como suma de párrafos aislados.
-5. Ejecutar el panopticon cuando haya un archivo disponible y examinar cada
-   hallazgo en contexto; tratar sus conteos como señales, nunca como un gate.
-6. Entregar texto limpio o con marcado transitorio según el pedido.
+1. Identify genre, reader, length, thesis, and explicit constraints.
+2. Determine whether citations, a voice profile, or revision markup are needed.
+3. Write or edit with the anti-tics core active from the first draft.
+4. Review by section, not as a sum of isolated paragraphs.
+5. Run Panopticon when a file is available and examine every finding in context;
+   treat its counts as signals, never as a gate.
+6. Deliver clean text or temporary markup according to the request.
 
-## Núcleo anti-tics: siempre activo
+## Anti-tics core: always active
 
-### Disciplinar la puntuación
+### Discipline punctuation
 
-Administrar dos puntos y rayas con un cupo consciente por sección. No reiniciar
-el cupo en cada párrafo ni insertar una raya para dar énfasis automático a toda
-aclaración. Preferir punto, coma, paréntesis o una oración nueva cuando expresen
-mejor la relación lógica.
+Manage colons and em dashes with a deliberate allowance per section. Do not
+reset the allowance in every paragraph or insert an em dash to add automatic
+emphasis to every aside. Prefer a period, comma, parentheses, or a new sentence
+when it expresses the logical relationship better.
 
-Usar como regla predeterminada más de dos apariciones combinadas de raya y dos
-puntos con función conectora dentro de una sección como señal para revisar y
-reformular. No contar en ese umbral enumeraciones necesarias ni citas. Ajustarlo
-según la extensión y el género; es una señal editorial, no un límite absoluto.
+As a default rule, treat more than two combined uses of em dashes and colons
+with a connective function within one section as a signal to review and
+rephrase. Do not count necessary enumerations or quotations toward that
+threshold. Adjust it for length and genre; it is an editorial signal, not an
+absolute limit.
 
-Evitar secuencias que conviertan cada párrafo en anuncio y explicación:
-
-```text
-Débil: El problema es claro: la categoría —tal como suele definirse— no alcanza.
-Mejor: La definición habitual de la categoría no alcanza para este caso.
-```
-
-### Dosificar la antítesis binaria
-
-Limitar las construcciones «no X, sino Y» y «no es X; es Y» a una o dos
-por sección. Reservarlas para contrastes que realmente organicen el argumento.
-Reformular las demás mediante declaración directa, concesión, causa,
-subordinación, «no X, pero Y», inversión o pregunta-respuesta.
+Avoid sequences that turn every paragraph into an announcement followed by an
+explanation:
 
 ```text
-Débil: No es una excepción, sino una consecuencia del método.
-Directa: Es una consecuencia del método.
-Concesiva: Aunque parece excepcional, se desprende del método.
+Weak: The problem is clear: the category —as it is usually defined— falls short.
+Better: The usual definition of the category does not cover this case.
 ```
 
-### Medir las afirmaciones
+### Ration binary antithesis
 
-Modalizar los movimientos interpretativos propios cuando la evidencia no
-autorice certeza: «sugiere», «permite leer», «parece indicar», «cabe interpretar».
-Mantener directas las constataciones verificables. Evitar tanto la grandilocuencia
-como la acumulación defensiva de «quizá», «podría» y «de algún modo».
+Limit constructions such as “not X, but rather Y,” “it's not X; it's Y,” and
+“rather than X, Y” to one or two per section. Reserve them for contrasts that
+actually organize the argument. Rephrase the others through direct statement,
+concession, cause, subordination, a neutral “not X, but Y” reservation,
+inversion, or question and answer.
 
-Suprimir andamiaje autorreferencial innecesario como «el caso que estudiamos» o
-«esta sección mostrará». Formular el contenido en lugar de anunciarlo. Vigilar
-la repetición del mismo sintagma nominal en oraciones contiguas; usar un
-pronombre inequívoco, elipsis o una reformulación real.
+```text
+Weak: It is not an exception, but rather a consequence of the method.
+Direct: It is a consequence of the method.
+Concessive: Although it seems exceptional, it follows from the method.
+```
 
-### Aplicar cupo cero a muletillas
+### Calibrate claims
 
-Eliminar «cabe destacar», «es importante señalar», «sin lugar a dudas», «en
-conclusión», «en definitiva», «en suma», «por consiguiente», «por ende»,
-«asimismo», «de igual manera», «de igual forma», «en este sentido» y «en última
-instancia». Admitirlas sólo cuando sean el objeto explícito del análisis.
+Qualify interpretive moves when the evidence does not warrant certainty with
+verbs such as “suggests,” “supports a reading,” “seems to indicate,” or “can be
+interpreted as.” State verifiable observations directly. Avoid both grandiosity
+and defensive piles of “perhaps,” “might,” and “in some way.”
 
-No sustituir una muletilla por otra. Reconstruir la relación concreta entre las
-oraciones: causa, contraste, continuidad, ejemplo, consecuencia o cierre llano.
+Remove unnecessary self-referential scaffolding such as “the case we study” or
+“this section will show.” State the content instead of announcing it. Watch for
+the same noun phrase repeated in adjacent sentences; use an unambiguous pronoun,
+ellipsis, or a genuine reformulation.
 
-Leer `references/nucleo-anti-tics.md` al revisar una sección extensa, resolver
-casos dudosos, elegir una reformulación o consultar la lista negra completa.
+### Apply a zero allowance to filler phrases
 
-## Submódulos condicionales
+Remove “additionally,” “all things considered,” “arguably,” “as a matter of
+fact,” “boasts,” “consequently,” “delve into,” “furthermore,” “in conclusion,”
+“in summary,” “in this context,” “in this sense,” “in today's fast-paced
+world,” “it's crucial to note,” “it's important to note,” “it's worth noting,”
+“it's worth mentioning,” “moreover,” “navigate the complexities of,” “needless
+to say,” “overall,” “pivotal,” “to conclude,” “to summarize,” “underscore” or
+“underscores,” “unlock the potential,” “ultimately,” and “without a doubt.” This
+list includes the equivalent forms written with “it is.” Allow them only when
+they are the explicit object of analysis.
 
-### Citas y fuentes académicas
+Do not replace one filler phrase with another. Reconstruct the concrete
+relationship between sentences: cause, contrast, continuity, example,
+consequence, or a plain close.
 
-Activar cuando el texto use bibliografía, citas, notas o atribuciones. Mantener
-las menciones de autores en torno al 10-15 % del texto como máximo, salvo que el
-género exija una revisión bibliográfica. Preferir la cita muda: formular la
-afirmación y añadir `(Apellido, año)`. Nombrar al autor en la oración sólo cuando
-su identidad o posición sea parte del argumento.
+Read `references/nucleo-anti-tics.md` when reviewing a long section, resolving
+uncertain cases, choosing a reformulation, or consulting the complete blacklist.
 
-No fusionar terminología ajena con el tema propio como si el concepto híbrido
-perteneciera a la fuente. No glosar mecánicamente cada cita. No inventar datos
-bibliográficos; insertar `[VERIFICAR: dato o fuente pendiente]`.
+## Conditional submodules
 
-Leer `references/citas-academicas.md` siempre que este submódulo se active.
+### Academic citations and sources
 
-### Perfil de voz
+Activate when the text uses a bibliography, quotations, notes, or attributions.
+Keep mentions of authors to roughly 10-15% of the text at most, unless the genre
+requires a literature review. Prefer a silent citation: state the claim and add
+`(Surname, year)`. Name the author in the sentence only when the author's
+identity or position is part of the argument.
 
-Activar únicamente cuando el usuario defina un perfil o aporte un texto de
-referencia. Extraer apertura concreta o abstracta, forma del período,
-adjetivación, tiempos y persona, bisagras, ironía o lítote y tipo de cierre.
-Usar por defecto una mezcla orientativa de 70-80 % de rasgos observados y 20-30
-% de intervención editorial; aceptar otra proporción si se solicita.
+Do not merge a source's terminology with the subject at hand as if the hybrid
+concept belonged to that source. Do not mechanically gloss every citation. Do
+not invent bibliographic data; insert `[VERIFY: pending detail or source]`.
 
-Imitar patrones de alto nivel sin copiar frases distintivas. Pedir o marcar más
-muestra cuando la evidencia sea insuficiente.
+Read `references/citas-academicas.md` whenever this submodule is active.
 
-Leer `references/perfil-de-voz.md` siempre que este submódulo se active.
+### Voice profile
 
-### Marcado de revisión
+Activate only when the user defines a profile or provides a reference text.
+Extract concrete or abstract openings, sentence structure, adjectival density,
+tense and person, transitions, irony or litotes, and type of ending. By default,
+use a rough mix of 70-80% observed traits and 20-30% editorial intervention;
+accept another proportion if requested.
 
-Activar cuando el usuario solicite seguimiento de cambios o prefiera aprobar
-ediciones, o cuando el destino sea un renderizador compatible con
-`==resaltado==`. Envolver inserciones en `==resaltado==`. Para una reformulación,
-colocar el original en un callout colapsado y la versión nueva debajo:
+Imitate high-level patterns without copying distinctive phrases. Ask for or mark
+the need for a larger sample when the evidence is insufficient.
+
+Read `references/perfil-de-voz.md` whenever this submodule is active.
+
+### Revision markup
+
+Activate when the user requests tracked changes or wants to approve edits, or
+when the destination is a renderer compatible with `==highlighting==`. Wrap
+insertions in `==highlighting==`. For a reformulation, place the original in a
+collapsed callout and the new version below it:
 
 ```markdown
-> [!quote]- Antes
-> Texto original.
+> [!quote]- Before
+> Original text.
 
-==Texto reformulado.==
+==Rewritten text.==
 ```
 
-Tratar el marcado como andamiaje transitorio y retirarlo antes de publicar o
-exportar. Leer `references/marcado-revision.md` cuando se solicite este modo.
+Treat markup as temporary scaffolding and remove it before publication or
+export. Read `references/marcado-revision.md` when this mode is requested.
 
 ## Panopticon
 
-Ejecutar desde cualquier directorio con Python 3:
+Run it from any directory with Python 3:
 
 ```bash
-python /ruta/al/skill/scripts/panopticon.py documento.md
+python /path/to/skill/scripts/panopticon.py document.md
 ```
 
-Escanear sólo los últimos `N` párrafos de contenido con:
+Scan only the last `N` content paragraphs with:
 
 ```bash
-python /ruta/al/skill/scripts/panopticon.py --section-only N documento.md
+python /path/to/skill/scripts/panopticon.py --section-only N document.md
 ```
 
-Interpretar una salida como:
+Interpret a line of output as follows:
 
 ```text
-¶03  dospuntos:1  raya:2  no-sino:1  muletilla:1  | Vista previa…
+¶03  colons:1  dashes:2  not-but:1  filler:1  | Preview…
 ```
 
-Revisar únicamente los párrafos impresos. No perseguir cero dos puntos o cero
-rayas de manera mecánica; evaluar densidad y función dentro de la sección. Una
-ejecución correcta devuelve código 0 incluso con hallazgos y no imprime nada si
-el texto está limpio. El script excluye los encabezados: revisar manualmente los
-dos puntos de los títulos junto con el resto de la sección.
+Review only the paragraphs printed. Do not mechanically pursue zero colons or
+zero em dashes; evaluate their density and function within the section. A
+successful run returns code 0 even when it reports findings and prints nothing
+when the text is clean. The script excludes headings; review colons in titles
+manually alongside the rest of the section. Its semicolon and sentence-opening
+antithesis matches are heuristic and can under- or over-fire on borderline
+cases, so they remain signals rather than gates.
 
-## Criterios de cierre por sección
+## Per-section completion criteria
 
-- Confirmar que el argumento avanza sin anuncios vacíos ni cierre epigramático
-  automático.
-- Revisar si hay más de dos rayas y dos puntos conectores combinados por sección,
-  sin contar enumeraciones ni citas, y ajustar ese umbral orientativo al género.
-- Mantener como máximo una o dos antítesis binarias justificadas.
-- Ajustar certeza y modalidad a la evidencia disponible.
-- Eliminar muletillas de la lista negra y repeticiones nominales contiguas.
-- Verificar todas las fuentes o conservar marcadores `[VERIFICAR: …]` visibles.
-- Aplicar el perfil sólo con muestra suficiente y sin copiar formulaciones.
-- Retirar callouts y `==resaltados==` antes de la versión publicable.
+- Confirm that the argument advances without empty announcements or an
+  automatic epigrammatic close.
+- Review whether the section contains more than two combined connective em
+  dashes and colons, excluding enumerations and quotations, and adjust that
+  advisory threshold for the genre.
+- Keep at most one or two justified binary antitheses.
+- Match certainty and modality to the available evidence.
+- Remove blacklisted filler phrases and adjacent noun-phrase repetitions.
+- Verify every source or keep `[VERIFY: …]` markers visible.
+- Apply a voice profile only with a sufficient sample and without copying
+  wording.
+- Remove callouts and `==highlights==` before the publishable version.
 
-## Recursos
+## Resources
 
-- `references/nucleo-anti-tics.md`: diagnóstico profundo, menú completo de
-  reformulación, lista negra y ejemplos del núcleo siempre activo.
-- `references/citas-academicas.md`: integración, atribución, verificación y
-  errores conceptuales al trabajar con fuentes.
-- `references/perfil-de-voz.md`: método para extraer y aplicar un perfil de voz.
-- `references/marcado-revision.md`: protocolo de inserciones, reemplazos y
-  limpieza del marcado Markdown.
-- `scripts/panopticon.py`: contador portátil por párrafo.
+- `references/nucleo-anti-tics.md`: detailed diagnosis, the complete
+  reformulation menu, the blacklist, and examples for the always-active core.
+- `references/citas-academicas.md`: source integration, attribution,
+  verification, and conceptual errors when working with sources.
+- `references/perfil-de-voz.md`: method for extracting and applying a voice
+  profile.
+- `references/marcado-revision.md`: protocol for insertions, replacements, and
+  cleanup of Markdown markup.
+- `scripts/panopticon.py`: portable per-paragraph counter.

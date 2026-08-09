@@ -11,57 +11,66 @@ from pathlib import Path
 
 
 FILLER_PATTERNS = (
-    r"a\s+modo\s+de\s+conclusi[oó]n",
-    r"a\s+modo\s+de\s+resumen",
-    r"asimismo",
-    r"cabe\s+destacar",
-    r"cabe\s+mencionar",
-    r"conviene\s+destacar",
-    r"conviene\s+se[nñ]alar",
-    r"de\s+igual\s+forma",
-    r"de\s+igual\s+manera",
-    r"en\s+conclusi[oó]n",
-    r"en\s+definitiva",
-    r"en\s+este\s+sentido",
-    r"en\s+[uú]ltima\s+instancia",
-    r"en\s+suma",
-    r"es\s+importante\s+destacar",
-    r"es\s+importante\s+mencionar",
-    r"es\s+importante\s+se[nñ]alar",
-    r"no\s+cabe\s+duda",
-    r"por\s+consiguiente",
-    r"por\s+ende",
-    r"resulta\s+fundamental\s+destacar",
-    r"resulta\s+fundamental\s+se[nñ]alar",
-    r"sin\s+lugar\s+a\s+dudas",
-    r"vale\s+la\s+pena\s+destacar",
-    r"vale\s+la\s+pena\s+se[nñ]alar",
+    r"additionally",
+    r"all\s+things\s+considered",
+    r"arguably",
+    r"as\s+a\s+matter\s+of\s+fact",
+    r"boast(?:s|ed|ing)?",
+    r"consequently",
+    r"delv(?:e|es|ed|ing)\s+into",
+    r"furthermore",
+    r"in\s+conclusion",
+    r"in\s+summary",
+    r"in\s+this\s+context",
+    r"in\s+this\s+sense",
+    r"in\s+today(?:'|’)s\s+fast-paced\s+world",
+    r"it(?:'|’)s\s+crucial\s+to\s+note",
+    r"it(?:'|’)s\s+important\s+to\s+note",
+    r"it(?:'|’)s\s+worth\s+noting",
+    r"it(?:'|’)s\s+worth\s+mentioning",
+    r"it\s+is\s+crucial\s+to\s+note",
+    r"it\s+is\s+important\s+to\s+note",
+    r"it\s+is\s+worth\s+noting",
+    r"it\s+is\s+worth\s+mentioning",
+    r"moreover",
+    r"navigat(?:e|es|ed|ing)\s+the\s+complexities\s+of",
+    r"needless\s+to\s+say",
+    r"overall",
+    r"pivotal",
+    r"to\s+conclude",
+    r"to\s+summarize",
+    r"underscor(?:e|es|ed|ing)",
+    r"unlock(?:s|ed|ing)?\s+the\s+potential",
+    r"ultimately",
+    r"without\s+a\s+doubt",
 )
 
 FILLER_RE = re.compile(
     r"(?<!\w)(?:" + "|".join(FILLER_PATTERNS) + r")(?!\w)",
     re.IGNORECASE | re.UNICODE,
 )
-# "Sino" can also be a noun; this heuristic avoids treating an immediately
-# determined noun ("su sino", "el sino") as a binary antithesis signal.
-SINO_NOT_IMMEDIATELY_DETERMINED = (
-    r"(?<!\bsu\s)(?<!\bmi\s)(?<!\btu\s)"
-    r"(?<!\bnuestro\s)(?<!\bnuestra\s)"
-    r"(?<!\bvuestro\s)(?<!\bvuestra\s)"
-    r"(?<!\bel\s)(?<!\bla\s)(?<!\blos\s)(?<!\blas\s)"
-    r"(?<!\w)sino(?!\w)"
-)
-NO_SINO_PATTERN = (
+# A generic ``not ... but`` pattern is intentionally excluded. In English,
+# ``but`` commonly coordinates ordinary clauses ("not perfect, but useful"),
+# so treating every such pair as binary antithesis creates frequent false
+# positives. These branches target more explicitly corrective constructions.
+# The semicolon and sentence-opening ``rather than`` branches are deliberately
+# heuristic: borderline unrelated facts and fronted preferences require review.
+# ``Rather than`` is counted only at a paragraph or strong-clause boundary;
+# after a lexical verb it usually expresses an ordinary preference.
+# The ``but rather`` branch stops at that marker because its trailing clause is
+# not evidence and consuming it can hide a second antithesis in the paragraph.
+ANTITHESIS_PATTERN = (
     r"(?:"
-    r"(?<!\w)no(?!\w)"
-    r"[^.!?;\n]{0,160}?"
-    + SINO_NOT_IMMEDIATELY_DETERMINED
-    + r"|(?<!\w)no\s+es(?!\w)[^.!?;\n]{1,160};\s*"
-    + r"es(?!\w)(?!\s+(?:decir|que)(?!\w))"
-    + r")"
+    r"(?<!\w)not(?!\w)[^.!?;\n]{1,160}?,\s*"
+    r"but\s+rather(?!\s+than\b)"
+    r"|(?<!\w)(?:it(?:'|’)s|it\s+is)\s+not(?!\w)"
+    r"[^.!?;\n]{1,160};\s*(?:it(?:'|’)s|it\s+is)(?!\w)"
+    r"|(?:^|[.!?;:]\s+)(?:[\"'“‘(]\s*)?rather\s+than(?!\w)"
+    r"[^.!?,;\n]{1,160},\s*(?=\w)"
+    r")"
 )
-NO_SINO_RE = re.compile(
-    NO_SINO_PATTERN,
+ANTITHESIS_RE = re.compile(
+    ANTITHESIS_PATTERN,
     re.IGNORECASE | re.UNICODE,
 )
 HEADER_RE = re.compile(r"^\s*#")
@@ -85,17 +94,17 @@ class Paragraph:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Cuenta dos puntos, rayas, construcciones no...sino y muletillas "
-            "por párrafo. Sólo imprime párrafos con hallazgos."
+            "Count colons, em dashes, binary antitheses, and filler phrases "
+            "by paragraph. Print only paragraphs with findings."
         )
     )
     parser.add_argument(
         "--section-only",
         type=positive_int,
         metavar="N",
-        help="analiza sólo los últimos N párrafos de contenido",
+        help="analyze only the last N content paragraphs",
     )
-    parser.add_argument("file", type=Path, help="archivo .md o .txt")
+    parser.add_argument("file", type=Path, help=".md or .txt file")
     return parser.parse_args()
 
 
@@ -103,9 +112,9 @@ def positive_int(raw: str) -> int:
     try:
         value = int(raw)
     except ValueError as error:
-        raise argparse.ArgumentTypeError("N debe ser un entero positivo") from error
+        raise argparse.ArgumentTypeError("N must be a positive integer") from error
     if value < 1:
-        raise argparse.ArgumentTypeError("N debe ser un entero positivo")
+        raise argparse.ArgumentTypeError("N must be a positive integer")
     return value
 
 
@@ -203,22 +212,22 @@ def preview(text: str, width: int = 60) -> str:
 def report(paragraph: Paragraph) -> str | None:
     colon_count = paragraph.text.count(":")
     dash_count = paragraph.text.count("—")
-    no_sino_count = len(NO_SINO_RE.findall(paragraph.text))
+    antithesis_count = len(ANTITHESIS_RE.findall(paragraph.text))
     filler_count = len(FILLER_RE.findall(paragraph.text))
-    if not any((colon_count, dash_count, no_sino_count, filler_count)):
+    if not any((colon_count, dash_count, antithesis_count, filler_count)):
         return None
     return (
-        f"¶{paragraph.index:02d}  dospuntos:{colon_count}  raya:{dash_count}  "
-        f"no-sino:{no_sino_count}  muletilla:{filler_count}  "
+        f"¶{paragraph.index:02d}  colons:{colon_count}  dashes:{dash_count}  "
+        f"not-but:{antithesis_count}  filler:{filler_count}  "
         f"| {preview(paragraph.text)}"
     )
 
 
 def read_input(path: Path) -> str:
     if path.suffix.lower() not in {".md", ".txt"}:
-        raise ValueError("el archivo debe tener extensión .md o .txt")
+        raise ValueError("the file must have a .md or .txt extension")
     if not path.is_file():
-        raise FileNotFoundError(f"no existe o no es un archivo: {path}")
+        raise FileNotFoundError(f"file does not exist or is not a regular file: {path}")
     return path.read_text(encoding="utf-8")
 
 
