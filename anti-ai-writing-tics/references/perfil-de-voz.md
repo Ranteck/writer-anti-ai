@@ -1,110 +1,115 @@
-# Perfil de voz
+# Voice profile
 
-Activar este módulo sólo ante un perfil explícito o una muestra de escritura
-aportada por el usuario. Extraer regularidades observables y aplicarlas sin
-copiar frases distintivas ni inventar rasgos a partir de una muestra mínima.
+Activate this module only when the user provides an explicit profile or a
+writing sample. Extract observable regularities and apply them without copying
+distinctive phrases or inventing traits from a minimal sample.
 
-## Reunir una muestra útil
+## Gather a useful sample
 
-Preferir varios pasajes del mismo género y período que el texto de destino. Una
-columna periodística no basta para inferir la voz académica de la misma persona.
-Si hay menos de tres párrafos sustanciales, formular el perfil como provisional
-y pedir más material antes de una imitación intensa.
+Prefer several passages from the same genre and period as the target text. A
+newspaper column is not enough to infer the same person's academic voice. If
+there are fewer than three substantial paragraphs, describe the profile as
+provisional and request more material before attempting strong imitation.
 
-No mezclar sin advertencia muestras de autores diferentes, traducciones,
-ediciones fuertemente intervenidas o géneros incompatibles.
+Do not silently combine samples from different authors, translations, heavily
+edited editions, or incompatible genres.
 
-## Ficha de extracción
+## Extraction sheet
 
-Registrar evidencia para cada dimensión:
+Record evidence for every dimension:
 
-1. **Apertura.** Determinar si comienza con escena, actor, dato, problema o
-   concepto. Copiar el movimiento, no el contenido de la frase.
-2. **Período.** Observar si las oraciones crecen por adición, subordinación,
-   paralelismo simétrico o alternancia breve-larga. Anotar longitudes como rangos,
-   no como una plantilla rígida.
-3. **Adjetivación.** Identificar frecuencia, posición y clase de adjetivos.
-   Distinguir precisión descriptiva de valoración.
-4. **Tiempo y persona.** Registrar presente o pasado dominante, primera persona,
-   impersonal, plural argumentativo y cambios asociados a funciones concretas.
-5. **Bisagras.** Relevar conectores y transiciones recurrentes, incluida su
-   posición. No repetirlos hasta caricaturizar la muestra.
-6. **Ironía y lítote.** Marcar frecuencia, blanco y grado de explicitud. No añadir
-   ironía si sólo aparece una vez o depende de un contexto imposible de trasladar.
-7. **Cierre.** Distinguir remate, dato llano, imagen, consecuencia o apertura de
-   una pregunta.
+1. **Opening.** Determine whether the text begins with a scene, actor, fact,
+   problem, or concept. Copy the movement, not the sentence's content.
+2. **Sentence structure.** Observe whether sentences grow through addition,
+   subordination, symmetrical parallelism, or short-long alternation. Record
+   lengths as ranges, not as a rigid template.
+3. **Adjectives.** Identify their frequency, position, and type. Distinguish
+   descriptive precision from evaluation.
+4. **Tense and person.** Record the dominant present or past tense, first person,
+   impersonal forms, argumentative plural, and changes associated with specific
+   functions.
+5. **Transitions.** Note recurrent connectors and transitions, including their
+   position. Do not repeat them until the sample becomes a caricature.
+6. **Irony and litotes.** Mark frequency, target, and degree of explicitness. Do
+   not add irony if it appears only once or depends on context that cannot be
+   transferred.
+7. **Ending.** Distinguish a punch line, plain fact, image, consequence, or open
+   question.
 
-Usar una tabla de trabajo como ésta:
+Use a working table like this one:
 
-| Dimensión | Evidencia observada | Confianza | Aplicación |
+| Dimension | Observed evidence | Confidence | Application |
 |---|---|---|---|
-| Apertura | 4 de 5 pasajes empiezan con actor concreto | alta | abrir con agente y acción |
-| Período | coordinación aditiva, 20-35 palabras | media | priorizar suma antes que simetría |
-| Cierre | dato llano en 3 de 5 | media | evitar máxima final |
+| Opening | 4 of 5 passages begin with a concrete actor | high | open with agent and action |
+| Sentence structure | additive coordination, 20-35 words | medium | favor accumulation over symmetry |
+| Ending | plain fact in 3 of 5 passages | medium | avoid a final maxim |
 
-## Convertir observaciones en reglas
+## Turn observations into rules
 
-Redactar reglas operativas y comprobables:
-
-```text
-Vago: sonar reflexivo y elegante.
-Operativo: abrir con un actor situado; encadenar dos detalles concretos antes de
-formular la abstracción; cerrar con una consecuencia sin moraleja.
-```
-
-Separar rasgos fuertes, rasgos posibles y accidentes de la muestra. Aplicar los
-fuertes de forma consistente, ensayar los posibles con moderación y descartar los
-accidentes.
-
-## Mezcla de voz
-
-Usar como punto de partida 70-80 % de patrones observados y 20-30 % de
-intervención editorial. Entender la proporción como una guía cualitativa:
-
-- El componente de referencia gobierna ritmo, punto de entrada, densidad de
-  detalle y tipo de cierre.
-- El componente editorial preserva claridad, requisitos del encargo, precisión
-  y continuidad con el texto existente.
-
-Reducir el porcentaje cuando la muestra sea escasa, el género cambie o la
-claridad se deteriore. Ajustarlo si el usuario especifica otra mezcla. No medir la
-proporción contando palabras o frases imitadas.
-
-## Aplicación en tres pasadas
-
-1. **Contenido.** Construir tesis, evidencia y secuencia sin imitación
-   superficial.
-2. **Arquitectura de voz.** Aplicar aperturas, períodos, persona y cierres del
-   perfil.
-3. **Control anti-tics.** Retirar muletillas, antítesis y puntuación repetida que
-   hayan aparecido durante la imitación.
-
-Comparar el resultado con la ficha, no frase por frase con la muestra. Conservar
-la terminología necesaria del encargo aunque no aparezca en el original.
-
-## Ejemplo abreviado
-
-Muestra observada: abre con una persona que actúa, acumula detalles mediante
-coordinación, introduce el concepto al final del párrafo y termina con un dato.
+Write operational and testable rules:
 
 ```text
-Aplicación pobre: La memoria institucional constituye, sin lugar a dudas, un
-complejo entramado de mediaciones.
-
-Aplicación estructural: La secretaria fechó las carpetas, corrigió dos nombres y
-dejó el resto del índice sin tocar. Ese trabajo desigual organizó durante veinte
-años la memoria accesible del archivo. La última corrección es de 1987.
+Vague: sound thoughtful and elegant.
+Operational: open with a situated actor; link two concrete details before
+stating the abstraction; end with a consequence and no moral.
 ```
 
-La segunda versión reproduce un movimiento estructural sin tomar léxico ni
-contenido de la muestra.
+Separate strong traits, possible traits, and accidents of the sample. Apply
+strong traits consistently, try possible traits in moderation, and discard
+accidents.
 
-## Límites y revisión
+## Voice mix
 
-- No copiar giros raros, metáforas, secuencias o frases reconocibles.
-- No atribuir al autor ideas nuevas producidas para el encargo.
-- No confundir errores, arcaísmos accidentales o problemas de traducción con voz.
-- No borrar la voz previa del usuario cuando el pedido sea una edición parcial.
-- Declarar incertidumbre si dos rasgos de la muestra se contradicen.
-- Pasar el núcleo anti-tics después del perfil; la imitación nunca lo desactiva.
+Use 70-80% observed patterns and 20-30% editorial intervention as a starting
+point. Treat the proportion as qualitative guidance:
 
+- The reference component governs rhythm, point of entry, detail density, and
+  type of ending.
+- The editorial component preserves clarity, task requirements, precision, and
+  continuity with the existing text.
+
+Reduce the percentage when the sample is sparse, the genre changes, or clarity
+deteriorates. Adjust it when the user specifies another mix. Do not measure the
+proportion by counting imitated words or phrases.
+
+## Apply in three passes
+
+1. **Content.** Build thesis, evidence, and sequence without superficial
+   imitation.
+2. **Voice architecture.** Apply the profile's openings, sentence structures,
+   person, and endings.
+3. **Anti-tics control.** Remove filler, antithesis, and repetitive punctuation
+   introduced during imitation.
+
+Compare the result with the extraction sheet, not sentence by sentence with the
+sample. Preserve terminology required by the task even when it is absent from
+the original.
+
+## Short example
+
+Observed sample: it opens with a person acting, accumulates details through
+coordination, introduces the concept at the end of the paragraph, and closes
+with a fact.
+
+```text
+Poor application: Institutional memory is, without a doubt, a rich tapestry of
+complex mediations.
+
+Structural application: The secretary dated the folders, corrected two names,
+and left the rest of the index untouched. That uneven work organized the
+archive's accessible memory for twenty years. The last correction is from 1987.
+```
+
+The second version reproduces a structural movement without taking vocabulary
+or content from the sample.
+
+## Boundaries and review
+
+- Do not copy unusual turns of phrase, metaphors, sequences, or recognizable
+  sentences.
+- Do not attribute new ideas produced for the task to the author.
+- Do not mistake errors, accidental archaisms, or translation problems for
+  voice.
+- Do not erase the user's existing voice when the request is a partial edit.
+- State uncertainty when two traits in the sample conflict.
+- Run the anti-tics core after the profile; imitation never disables it.

@@ -1,22 +1,22 @@
 ---
-title: Metadatos con dos puntos que deben ignorarse
-tags: [prueba]
+title: Metadata with colons that must be ignored
+tags: [test]
 ---
 
-# Encabezado: también debe ignorarse
+# Heading: this must also be ignored
 
-No era una ruptura, sino un ajuste: el argumento cambió —con cautela—. Cabe destacar que el corpus es breve.
+It was not a rupture, but rather an adjustment: the argument changed —with caution—. It's worth noting that the corpus is brief.
 
-La segunda muestra conserva una cadencia sobria y termina con un dato llano.
+The second sample keeps a restrained cadence and ends with a plain fact.
 
-En definitiva, la tercera muestra permite revisar otra muletilla.
+Ultimately, the third sample provides another filler phrase to review.
 
-[^1]: Nota con dos puntos: tampoco debe contarse.
+[^1]: Note with colons: these must not be counted either.
 
-No es un dato menor; es decir, conviene revisarlo.
+The archive was incomplete, but it still supported the central claim.
 
-No es una excepción; es una consecuencia del método.
+It is not an exception; it is a consequence of the method.
 
-No fue su sino, sino su decisión.
+Rather than a flaw, this was a deliberate decision.
 
-Ver (https://example.com): conclusión importante que sigue.
+See (https://example.com): an important conclusion follows.

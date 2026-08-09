@@ -1,117 +1,114 @@
-# Marcado de revisión
+# Revision markup
 
-Activar este módulo cuando el usuario necesite inspeccionar cambios en Markdown,
-especialmente en Obsidian. Mantener una correspondencia visible entre original y
-reemplazo sin convertir el documento de trabajo en la versión final.
+Activate this module when the user needs to inspect changes in Markdown,
+especially in Obsidian. Maintain a visible correspondence between original and
+replacement without turning the working document into the final version.
 
-## Convenciones
+## Conventions
 
-### Inserciones
+### Insertions
 
-Envolver únicamente el texto nuevo:
+Wrap only the new text:
 
 ```markdown
-El archivo conserva ==dos índices preparados en momentos distintos==.
+The archive preserves ==two indexes prepared at different times==.
 ```
 
-No resaltar el párrafo entero si sólo cambió una cláusula. Incluir puntuación
-dentro del resaltado sólo cuando también sea parte de la inserción.
+Do not highlight an entire paragraph when only one clause changed. Include
+punctuation inside the highlight only when it is also part of the insertion.
 
-### Reformulaciones
+### Reformulations
 
-Colocar el original en un callout colapsado inmediatamente antes de la nueva
-versión:
+Place the original in a collapsed callout immediately before the new version:
 
 ```markdown
-> [!quote]- Antes
-> En este sentido, es importante señalar que el archivo no es neutral, sino que
-> constituye una mediación fundamental.
+> [!quote]- Before
+> In this sense, it is important to note that the archive is not neutral, but
+> rather constitutes a fundamental mediation.
 
-==Las decisiones de catalogación determinan qué documentos puede recuperar una
-búsqueda.==
+==Cataloging decisions determine which documents a search can retrieve.==
 ```
 
-Conservar en el callout la redacción exacta, incluidos errores y puntuación. No
-usar puntos suspensivos para ocultar una parte modificada. Para originales de
-varios párrafos, repetir `>` en cada línea y preservar una línea citada vacía:
+Preserve the exact wording in the callout, including errors and punctuation. Do
+not use ellipses to hide a modified portion. For originals that span several
+paragraphs, repeat `>` on every line and preserve an empty quoted line:
 
 ```markdown
-> [!quote]- Antes
-> Primer párrafo original.
+> [!quote]- Before
+> First original paragraph.
 >
-> Segundo párrafo original.
+> Second original paragraph.
 
-==Primer párrafo nuevo.==
+==First new paragraph.==
 
-==Segundo párrafo nuevo.==
+==Second new paragraph.==
 ```
 
-### Eliminaciones puras
+### Pure deletions
 
-Usar un callout sin reemplazo cuando sea importante aprobar la supresión:
+Use a callout without a replacement when approving the deletion matters:
 
 ```markdown
-> [!quote]- Antes — se propone eliminar
-> A modo de conclusión, cabe destacar lo ya expuesto.
+> [!quote]- Before — proposed deletion
+> In conclusion, it is worth noting what has already been stated.
 ```
 
-Si el usuario sólo pide una versión revisada con cambios visibles, evitar llenar
-el documento con callouts para artículos, comas o correcciones tipográficas.
-Agrupar microcambios con la reformulación sustantiva correspondiente.
+If the user only asks for a revised version with visible changes, avoid filling
+the document with callouts for articles, commas, or typographic corrections.
+Group microedits with the corresponding substantive reformulation.
 
-## Flujo de trabajo
+## Workflow
 
-1. Conservar una copia o historial recuperable del original fuera del marcado.
-2. Aplicar callouts a reemplazos sustantivos e `==…==` a inserciones.
-3. Mantener sin marcar el contexto que no cambió.
-4. Explicar fuera del documento las decisiones globales sólo si aportan a la
-   revisión.
-5. Obtener aprobación o resolver observaciones.
-6. Generar una copia limpia para exportación.
+1. Keep a recoverable copy or history of the original outside the markup.
+2. Apply callouts to substantive replacements and `==…==` to insertions.
+3. Leave unchanged context unmarked.
+4. Explain global decisions outside the document only when they help the review.
+5. Obtain approval or resolve comments.
+6. Generate a clean copy for export.
 
-No anidar resaltados dentro de callouts ni callouts dentro de listas complejas si
-el renderizador no los soporta. En tablas Markdown, presentar original y cambio
-fuera de la tabla o usar una tabla de revisión separada.
+Do not nest highlights inside callouts or callouts inside complex lists when the
+renderer does not support them. In Markdown tables, show the original and change
+outside the table or use a separate review table.
 
-## Compatibilidad
+## Compatibility
 
-`==resaltado==` es una extensión común, no parte del Markdown básico. Mantenerla
-cuando el editor la renderice o el usuario la solicite. Si el destino no la
-admite, acordar otra convención, como comentarios HTML o un diff, sin cambiarla
-silenciosamente.
+`==highlighting==` is a common extension, not part of basic Markdown. Preserve
+it when the editor renders it or the user requests it. If the destination does
+not support it, agree on another convention, such as HTML comments or a diff,
+without changing it silently.
 
-Los callouts `> [!quote]-` dependen del renderizador de Obsidian. En un editor
-genérico aparecerán como citas de bloque legibles, pero quizá no colapsables.
+The `> [!quote]-` callout depends on Obsidian's renderer. In a generic editor it
+will appear as a readable blockquote, but it may not be collapsible.
 
-## Limpieza para publicar
+## Cleanup for publication
 
-Retirar el andamiaje en este orden:
+Remove the scaffolding in this order:
 
-1. Eliminar todos los bloques `> [!quote]- Antes` y sus líneas citadas.
-2. Quitar únicamente los delimitadores `==`, conservando el texto interior.
-3. Buscar restos de `[!quote]`, encabezados «Antes» y pares `==` incompletos.
-4. Revisar espacios y saltos de párrafo creados al borrar callouts.
-5. Ejecutar el panopticon sobre la versión limpia.
+1. Delete all `> [!quote]- Before` blocks and their quoted lines.
+2. Remove only the `==` delimiters, preserving the text inside them.
+3. Search for remaining `[!quote]` markers, “Before” headings, and unmatched
+   `==` pairs.
+4. Review spaces and paragraph breaks created by deleting callouts.
+5. Run Panopticon on the clean version.
 
-Ejemplo:
+Example:
 
 ```markdown
-<!-- revisión -->
-> [!quote]- Antes
-> Asimismo, el catálogo ordena las consultas.
+<!-- revision -->
+> [!quote]- Before
+> Additionally, the catalog orders the consultations.
 
-==El catálogo también determina el orden de las consultas.==
+==The catalog also determines the order of consultations.==
 
-<!-- publicable -->
-El catálogo también determina el orden de las consultas.
+<!-- publishable -->
+The catalog also determines the order of consultations.
 ```
 
-## Lista de control
+## Checklist
 
-- Verificar que cada callout contenga el original exacto.
-- Resaltar sólo material nuevo o reformulado.
-- Evitar marcado excesivo para correcciones mecánicas.
-- Confirmar compatibilidad con el editor de destino.
-- Entregar una versión limpia cuando el texto vaya a exportarse o publicarse.
-- Buscar y eliminar todo andamiaje transitorio en la copia final.
-
+- Verify that every callout contains the exact original.
+- Highlight only new or reformulated material.
+- Avoid excessive markup for mechanical corrections.
+- Confirm compatibility with the destination editor.
+- Deliver a clean version when the text will be exported or published.
+- Search for and remove all temporary scaffolding from the clean copy.

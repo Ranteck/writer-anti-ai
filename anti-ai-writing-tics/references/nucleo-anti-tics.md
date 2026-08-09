@@ -1,208 +1,208 @@
-# Núcleo anti-tics
+# Anti-tics core
 
-Aplicar estas reglas a toda prosa trabajada con el skill. Usarlas para editar el
-ritmo y la precisión, no para homogeneizar voces ni para satisfacer un detector.
+Apply these rules to all prose handled with the skill. Use them to edit rhythm
+and precision, not to homogenize voices or satisfy a detector.
 
-## Unidad de revisión: la sección
+## Unit of review: the section
 
-Tomar como sección el tramo delimitado por un encabezado, una escena, una parte
-argumental reconocible o el fragmento solicitado. Evaluar allí la repetición de
-recursos. Un párrafo con una raya puede ser natural; seis párrafos que repiten la
-misma pausa producen una firma mecánica.
+Treat the span bounded by a heading, a scene, a recognizable argumentative
+part, or the requested excerpt as a section. Evaluate repeated devices within
+that span. One paragraph with an em dash may sound natural; six paragraphs that
+repeat the same pause create a mechanical signature.
 
-Antes de reescribir, registrar qué hace cada párrafo: afirmar, precisar,
-contrastar, ejemplificar, derivar o cerrar. Conservar los recursos que cumplen
-una función y retirar los que sólo simulan énfasis.
+Before rewriting, record what each paragraph does: assert, refine, contrast,
+illustrate, derive, or close. Preserve devices that serve a function and remove
+those that merely simulate emphasis.
 
-## Puntuación con función
+## Functional punctuation
 
-Usar como regla predeterminada más de dos apariciones combinadas de raya y dos
-puntos con función conectora dentro de una sección como señal para revisar y
-reformular. Excluir del umbral enumeraciones necesarias y citas. Ajustarlo según
-la extensión y el género; no tratarlo como un límite absoluto.
+As a default rule, treat more than two combined uses of em dashes and colons
+with a connective function within one section as a signal to review and
+rephrase. Exclude necessary enumerations and quotations from the threshold.
+Adjust it for length and genre; do not treat it as an absolute limit.
 
-### Dos puntos
+### Colons
 
-Conservar los dos puntos para una expansión anunciada de verdad, una enumeración
-necesaria o una relación formal. Reemplazarlos cuando sólo separen una frase
-general de su reformulación.
-
-```text
-Antes: La consecuencia es evidente: el archivo perdió su orden original.
-Después: El archivo perdió su orden original.
-
-Antes: El corpus contiene tres clases: cartas, actas y notas de campo.
-Después: El corpus contiene tres clases: cartas, actas y notas de campo.
-```
-
-El segundo caso justifica el signo porque presenta una lista cerrada. El
-panopticon excluye los encabezados de su conteo automatizado. Revisar manualmente
-los dos puntos de los títulos junto con las frases introductorias y explicaciones
-internas de la misma sección.
-
-### Rayas
-
-Conservar la raya cuando el inciso necesita una ruptura perceptible. Preferir
-comas para incisos breves, paréntesis para información lateral y punto para una
-idea que merece independencia.
+Keep a colon for a genuinely announced expansion, a necessary enumeration, or
+a formal relationship. Replace it when it merely separates a general statement
+from its restatement.
 
 ```text
-Antes: El informe —publicado dos meses después— modificó —sin explicarlo— la serie.
-Después: El informe, publicado dos meses después, modificó la serie sin explicación.
+Before: The consequence is clear: the archive lost its original order.
+After: The archive lost its original order.
+
+Before: The corpus contains three classes: letters, minutes, and field notes.
+After: The corpus contains three classes: letters, minutes, and field notes.
 ```
 
-No convertir la raya en un resaltador emocional. Evitar cierres del tipo «y esa
-es la diferencia —una diferencia decisiva» o «el resultado fue uno solo —el
-silencio» salvo que el tono y la rareza del recurso lo justifiquen.
+The second case justifies the mark because it introduces a closed list.
+Panopticon excludes headings from its automatic count. Review colons in titles
+manually alongside introductory phrases and internal explanations from the same
+section.
 
-## Antítesis binaria
+### Em dashes
 
-Reservar «no X, sino Y» para una corrección conceptual donde ambos términos
-importen. Contar también variantes como «no es X; es Y», «no se trata de X, sino
-de Y» y cadenas de tres contrastes. Mantener alrededor de una o dos por sección.
-
-### Menú completo de reformulación
-
-1. **Declarativa directa.** Nombrar la tesis sin escenificar el descarte.
-
-   ```text
-   No es un error, sino una decisión institucional.
-   La decisión es institucional.
-   ```
-
-2. **Concesiva.** Reconocer la apariencia inicial y desplazarla.
-
-   ```text
-   Aunque parece un error de registro, responde a una decisión institucional.
-   ```
-
-3. **Causal o subordinada.** Hacer visible la relación que explica el contraste.
-
-   ```text
-   Como la institución fijó el criterio, la omisión responde a esa decisión.
-   ```
-
-4. **«No X, pero Y».** Mantener una reserva sin presentar dos categorías
-   exhaustivas.
-
-   ```text
-   El registro no es completo, pero permite reconstruir la secuencia.
-   ```
-
-5. **Inversión.** Afirmar primero y acotar después.
-
-   ```text
-   La decisión fue institucional, aunque durante años se leyó como un error.
-   ```
-
-6. **Pregunta y respuesta.** Usar sólo cuando la pregunta organiza una duda real.
-
-   ```text
-   ¿Fue un error de copia? La regularidad de las omisiones apunta a una decisión.
-   ```
-
-7. **Distribución en dos oraciones.** Separar evidencia y conclusión.
-
-   ```text
-   La omisión se repite en las cuatro versiones. Esa regularidad indica una
-   decisión institucional.
-   ```
-
-No alternar mecánicamente las siete fórmulas. Elegir la que haga explícita la
-relación lógica del pasaje.
-
-## Afirmaciones proporcionadas
-
-Distinguir tres niveles:
-
-- Formular hechos comprobados de manera directa: «El acta lleva fecha del 12 de
-  mayo».
-- Modalizar inferencias apoyadas: «La secuencia sugiere una revisión tardía».
-- Marcar hipótesis abiertas: «Una posibilidad, todavía sin respaldo documental,
-  es que el cambio proviniera del editor».
-
-Evitar verbos inflados como «demuestra» o «revela» cuando los datos sólo
-sugieren. Evitar también la cautela acumulativa: «quizá podría, en cierta medida,
-parecer indicar». Elegir un único marcador proporcional.
-
-Reemplazar andamiajes autorreferenciales por contenido:
+Keep an em dash when an aside needs a perceptible break. Prefer commas for short
+asides, parentheses for lateral information, and a period for an idea that
+deserves independence.
 
 ```text
-Antes: En esta sección analizaremos el modo en que cambia la voz narrativa.
-Después: La voz narrativa cambia al ingresar las cartas en el relato.
-
-Antes: El caso que estudiamos permite observar una tensión.
-Después: Las dos versiones conservan fechas incompatibles.
+Before: The report —published two months later— changed —without explanation— the series.
+After: The report, published two months later, changed the series without explanation.
 ```
 
-Si un sintagma reaparece en oraciones contiguas, comprobar primero que el
-referente siga siendo inequívoco. Sustituir mediante elipsis o reorganización,
-no mediante sinónimos ornamentales.
+Do not turn the em dash into an emotional highlighter. Avoid endings such as
+“and that is the difference —a decisive difference” or “there was only one
+result —silence” unless the tone and rarity of the device justify them.
 
-## Lista negra completa
+## Binary antithesis
 
-Aplicar cupo cero salvo análisis metalingüístico explícito:
+Reserve “not X, but rather Y” for a conceptual correction in which both terms
+matter. Also count variants such as “it's not X; it's Y,” “rather than X, Y,”
+and chains of three contrasts. Keep the total to roughly one or two per section.
 
-- a modo de conclusión
-- a modo de resumen
-- asimismo
-- cabe destacar
-- cabe mencionar
-- conviene destacar
-- conviene señalar
-- de igual forma
-- de igual manera
-- en conclusión
-- en definitiva
-- en este sentido
-- en última instancia
-- en suma
-- es importante destacar
-- es importante mencionar
-- es importante señalar
-- no cabe duda
-- por consiguiente
-- por ende
-- resulta fundamental destacar
-- resulta fundamental señalar
-- sin lugar a dudas
-- vale la pena destacar
-- vale la pena señalar
+### Complete reformulation menu
 
-Examinar también, aunque no funcionen como prohibiciones absolutas, «en el marco
-de», «en el contexto de», «desempeña un papel crucial», «se erige como», «arroja
-luz sobre», «rico entramado» y «claro testimonio». Suelen reemplazar una relación
-que podría nombrarse con precisión.
+1. **Direct declaration.** State the thesis without staging the rejection.
 
-### Sustituir relaciones, no palabras
+   ```text
+   It is not an error, but rather an institutional decision.
+   The decision is institutional.
+   ```
+
+2. **Concession.** Acknowledge the initial appearance and move beyond it.
+
+   ```text
+   Although it looks like a recording error, it follows from an institutional decision.
+   ```
+
+3. **Cause or subordination.** Make the relationship behind the contrast
+   explicit.
+
+   ```text
+   Because the institution set the criterion, the omission follows from that decision.
+   ```
+
+4. **“Not X, but Y.”** Retain a reservation without presenting two exhaustive
+   categories.
+
+   ```text
+   The record is not complete, but it allows us to reconstruct the sequence.
+   ```
+
+5. **Inversion.** State the claim first and qualify it afterward.
+
+   ```text
+   The decision was institutional, although it was read as an error for years.
+   ```
+
+6. **Question and answer.** Use only when the question organizes a genuine
+   uncertainty.
+
+   ```text
+   Was it a copying error? The regularity of the omissions points to a decision.
+   ```
+
+7. **Distribution across two sentences.** Separate evidence and conclusion.
+
+   ```text
+   The omission recurs in all four versions. That regularity indicates an
+   institutional decision.
+   ```
+
+Do not mechanically alternate among the seven formulas. Choose the one that
+makes the passage's logical relationship explicit.
+
+## Proportional claims
+
+Distinguish three levels:
+
+- State verified facts directly: “The minutes are dated May 12.”
+- Qualify supported inferences: “The sequence suggests a late revision.”
+- Mark open hypotheses: “One possibility, still unsupported by documents, is
+  that the change came from the editor.”
+
+Avoid inflated verbs such as “proves” or “reveals” when the data only suggest.
+Also avoid cumulative caution such as “perhaps might, to some extent, seem to
+indicate.” Choose one proportional marker.
+
+Replace self-referential scaffolding with content:
 
 ```text
-Antes: Asimismo, el segundo archivo conserva las fechas.
-Después: El segundo archivo también conserva las fechas.
-Mejor si hay contraste: A diferencia del inventario, el segundo archivo conserva
-las fechas.
+Before: In this section, we will analyze how the narrative voice changes.
+After: The narrative voice changes when the letters enter the story.
 
-Antes: En conclusión, la hipótesis no explica las cuatro variantes.
-Después: La hipótesis no explica las cuatro variantes.
-
-Antes: En este sentido, el decreto desempeña un papel crucial.
-Después: El decreto fija el criterio que luego adoptan las actas.
+Before: The case we study allows us to observe a tension.
+After: The two versions preserve incompatible dates.
 ```
 
-## Cierres y ritmo
+If a phrase recurs in adjacent sentences, first confirm that the referent
+remains unambiguous. Replace it through ellipsis or reorganization, not
+ornamental synonyms.
 
-Cerrar con la última consecuencia demostrada, un dato llano o una pregunta que
-quede realmente abierta. Evitar convertir cada apartado en una máxima memorable.
-Combinar períodos breves y largos según la carga de información. No fabricar
-variedad alternando longitudes de manera regular; hacer que la sintaxis siga el
-movimiento del argumento.
+## Complete blacklist
 
-## Revisión final
+Apply a zero allowance except during explicit metalinguistic analysis:
 
-1. Ejecutar el panopticon y leer cada párrafo señalado dentro de su sección.
-2. Marcar repeticiones de estructura que el contador no detecta.
-3. Verificar la fuerza epistémica de cada conclusión.
-4. Leer en voz alta dos párrafos consecutivos para oír cadencias repetidas.
-5. Conservar recursos deliberados y corregir automatismos, no peculiaridades de
-   la voz legítima del autor.
+- additionally
+- all things considered
+- arguably
+- as a matter of fact
+- consequently
+- furthermore
+- in conclusion
+- in summary
+- in this context
+- in this sense
+- it's crucial to note
+- it's important to note
+- it's worth noting
+- it's worth mentioning
+- it is crucial to note
+- it is important to note
+- it is worth noting
+- it is worth mentioning
+- moreover
+- needless to say
+- overall
+- to conclude
+- to summarize
+- ultimately
+- without a doubt
 
+Also examine “within the framework of,” “in the context of,” “plays a crucial
+role,” “stands as,” “sheds light on,” “rich tapestry,” and “clear testament,”
+although they are not absolute prohibitions. They often replace a relationship
+that could be named precisely.
+
+### Replace relationships, not words
+
+```text
+Before: Additionally, the second archive preserves the dates.
+After: The second archive also preserves the dates.
+Better when there is a contrast: Unlike the inventory, the second archive
+preserves the dates.
+
+Before: In conclusion, the hypothesis does not explain all four variants.
+After: The hypothesis does not explain all four variants.
+
+Before: In this sense, the decree plays a crucial role.
+After: The decree sets the criterion that the minutes later adopt.
+```
+
+## Endings and rhythm
+
+End with the last demonstrated consequence, a plain fact, or a question that
+genuinely remains open. Avoid turning every section into a memorable maxim.
+Combine short and long sentences according to their informational load. Do not
+manufacture variety by alternating lengths regularly; let syntax follow the
+argument's movement.
+
+## Final review
+
+1. Run Panopticon and read every flagged paragraph within its section.
+2. Mark structural repetitions that the counter does not detect.
+3. Verify the epistemic strength of every conclusion.
+4. Read two consecutive paragraphs aloud to hear repeated cadences.
+5. Preserve deliberate devices and correct automatisms, not peculiarities of
+   the author's legitimate voice.

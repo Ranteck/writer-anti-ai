@@ -1,16 +1,16 @@
-La cronista abrió el cuaderno y comparó las dos fechas. La tinta más clara correspondía a la revisión tardía.
+The chronicler opened the notebook and compared the two dates, but the lighter ink belonged to the later revision.
 
-El inventario conserva veinte títulos. Cinco reaparecen en la lista del año siguiente.
+The inventory contains twenty titles, but only five reappear in the following year's list.
 
-Ver el enlace https://example.com/ruta:algo, [otra referencia](https://example.com/a_(b):algo),
-la imagen ![Mapa](https://example.com/mapa:detalle) y el ejemplo `no X, sino Y` no agregan señales.
+See https://example.com/path:value, [another reference](https://example.com/a_(b):value),
+the image ![Map](https://example.com/map:detail), and the example `not X, but rather Y`; none add signals.
 
-El protagonista no podía escapar de su sino y siguió caminando.
+She did not enjoy the delay, but she understood why it happened.
 
-No entró al casino esa noche ni vio a un asesino en la escena.
+Not every title returned, but the new list remained useful.
 
 ```text
-Código de muestra: no es X, sino Y —y no debe analizarse—.
+Sample code: it is not X; it is Y —and it must not be analyzed—.
 ```
 
-El ejemplo ``no `X`, sino Y: —`` tampoco agrega señales.
+The example ``not `X`, but rather Y: —`` does not add signals either.
