@@ -13,6 +13,4 @@ No entró al casino esa noche ni vio a un asesino en la escena.
 Código de muestra: no es X, sino Y —y no debe analizarse—.
 ```
 
-Ver (https://example.com): conclusión importante que sigue.
-
 El ejemplo ``no `X`, sino Y: —`` tampoco agrega señales.

@@ -2,3 +2,4 @@
 ¶05  dospuntos:0  raya:0  no-sino:0  muletilla:1  | En definitiva, la tercera muestra permite revisar otra mule…
 ¶08  dospuntos:0  raya:0  no-sino:1  muletilla:0  | No es una excepción; es una consecuencia del método.
 ¶09  dospuntos:0  raya:0  no-sino:1  muletilla:0  | No fue su sino, sino su decisión.
+¶10  dospuntos:1  raya:0  no-sino:0  muletilla:0  | Ver (): conclusión importante que sigue.

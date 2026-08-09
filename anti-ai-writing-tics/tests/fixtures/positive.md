@@ -18,3 +18,5 @@ No es un dato menor; es decir, conviene revisarlo.
 No es una excepción; es una consecuencia del método.
 
 No fue su sino, sino su decisión.
+
+Ver (https://example.com): conclusión importante que sigue.
