@@ -26,9 +26,9 @@ AI-generated."
 ### Always active
 
 - **Punctuation with a deliberate allowance.** Within a single section, more
-  than two connective em dashes and colons combined is a signal to review the
-  passage. Enumerations and quotations do not count toward the threshold, and
-  genre and length adjust it. It guides an editorial reading rather than
+  than two connective em dashes and colons combined are a signal to review the
+  passage. Enumerations and quotations do not count toward that threshold, which
+  genre and length adjust. The count guides an editorial reading rather than
   imposing a limit.
 - **Rationed binary antithesis.** Constructions like "not X, but rather Y" are
   reserved for one or two contrasts per section that genuinely organize the
