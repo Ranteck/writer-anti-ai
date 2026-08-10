@@ -55,16 +55,20 @@ FILLER_RE = re.compile(
 # positives. These branches target more explicitly corrective constructions.
 # The semicolon and sentence-opening ``rather than`` branches are deliberately
 # heuristic: borderline unrelated facts and fronted preferences require review.
+# Asymmetric semicolon subjects can flag unrelated possessive contrasts.
+# Only ``that is,`` is excluded as a reformulation marker on the semicolon branch;
+# comma continuations after the other right-hand copulas remain eligible.
+# Optional-comma ``but rather`` can flag metalinguistic mentions of the phrase.
 # ``Rather than`` is counted only at a paragraph or strong-clause boundary;
 # after a lexical verb it usually expresses an ordinary preference.
 # The ``but rather`` branch stops at that marker because its trailing clause is
 # not evidence and consuming it can hide a second antithesis in the paragraph.
 ANTITHESIS_PATTERN = (
     r"(?:"
-    r"(?<!\w)not(?!\w)[^.!?;\n]{1,160}?,\s*"
+    r"(?<!\w)not(?!\w)[^.!?;\n]{1,160}?,?\s*"
     r"but\s+rather(?!\s+than\b)"
-    r"|(?<!\w)(?:it(?:'|’)s|it\s+is)\s+not(?!\w)"
-    r"[^.!?;\n]{1,160};\s*(?:it(?:'|’)s|it\s+is)(?!\w)"
+    r"|(?<!\w)(?:it|this|that)(?:(?:'|’)s|\s+(?:is|was))\s+not(?!\w)"
+    r"[^.!?;\n]{1,160};\s*(?:(?:it|this)(?:(?:'|’)s|\s+(?:is|was))|that(?:(?:'|’)s|\s+was)|that\s+is(?!\s*,))(?!\w)"
     r"|(?:^|[.!?;:]\s+)(?:[\"'“‘(]\s*)?rather\s+than(?!\w)"
     r"[^.!?,;\n]{1,160},\s*(?=\w)"
     r")"

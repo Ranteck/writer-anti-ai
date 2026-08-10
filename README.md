@@ -82,6 +82,11 @@ The actual output for that file is:
 ¶14  colons:0  dashes:0  not-but:2  filler:0  | It was not a rupture, but rather an adjustment, and not a c…
 ¶15  colons:0  dashes:0  not-but:1  filler:0  | It is not negligence; it is strategy.
 ¶16  colons:0  dashes:0  not-but:0  filler:1  | Her findings underscored a pattern nobody had previously de…
+¶17  colons:0  dashes:0  not-but:1  filler:0  | It was not a rupture but rather an adjustment.
+¶18  colons:0  dashes:0  not-but:1  filler:0  | This is not negligence; it is strategy.
+¶19  colons:0  dashes:0  not-but:1  filler:0  | It’s not a coincidence; it’s a pattern.
+¶20  colons:0  dashes:0  not-but:1  filler:0  | This is not negligence; it is, in fact, strategy.
+¶21  colons:0  dashes:0  not-but:1  filler:0  | It's not a fluke; it's a trend.
 ```
 
 To limit the analysis to the last `N` content paragraphs, use this variant.
