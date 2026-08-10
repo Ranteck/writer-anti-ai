@@ -1,9 +1,9 @@
 # Anti-AI Writing Tics
 
-A skill for improving academic and essayistic prose, including papers, reports,
-briefs, drafts, and long notes, by reviewing recognizable tics associated with
-AI-generated text. It is an editorial quality tool for original prose and does
-not promise detector evasion.
+A Claude Code skill for academic and essayistic prose — papers, reports, briefs,
+drafts, and long notes. It removes the recognizable automatisms of AI-generated
+text while preserving precision and voice. This is an editorial quality tool for
+prose you are entitled to edit, and it makes no promise about evading detectors.
 
 ## Installation
 
@@ -11,105 +11,126 @@ not promise detector evasion.
 cp -r anti-ai-writing-tics ~/.claude/skills/
 ```
 
-The skill becomes active in the next Claude Code session. It has no external
-dependencies and uses only the Python 3 standard library.
+The skill becomes active in the next Claude Code session. There are no external
+dependencies; the script uses only the Python 3 standard library.
 
 ## When it activates
 
-It activates when writing or editing academic, essayistic, or other long-form
-prose. It also applies to requests for rewrites, tone improvements, a more human
-voice, or fewer traits associated with AI-generated writing.
+The skill triggers when you write or edit academic, essayistic, or other
+long-form prose. It also responds to requests such as "rewrite this section,"
+"improve the tone," "make it sound more human," or "keep it from sounding
+AI-generated."
 
 ## Rules it applies
 
-The core remains active for every task.
+### Always active
 
-- It reviews punctuation with a connective function by section. More than two
-  combined em dashes and colons are a signal to evaluate their function.
-- It reserves binary antitheses for one or two justified contrasts per section.
-- It matches the certainty of each claim to the available evidence and removes
-  self-referential scaffolding.
-- It applies a zero allowance to blacklisted filler phrases.
+- **Punctuation with a deliberate allowance.** Within a single section, more
+  than two connective em dashes and colons combined is a signal to review the
+  passage. Enumerations and quotations do not count toward the threshold, and
+  genre and length adjust it. It guides an editorial reading rather than
+  imposing a limit.
+- **Rationed binary antithesis.** Constructions like "not X, but rather Y" are
+  reserved for one or two contrasts per section that genuinely organize the
+  argument. The rest get rephrased as direct statement, concession, or cause.
+- **Claims calibrated to evidence.** Interpretive moves get qualified,
+  verifiable observations stay direct, and self-referential scaffolding such as
+  "this section will show" comes out.
+- **No filler phrases.** A blacklist covers "delve into," "it's worth noting,"
+  "moreover," "underscore," and roughly two dozen more. They are allowed only
+  when they are themselves the object of analysis.
 
-Three submodules load when the text needs them.
+### Loaded on demand
 
-- Academic citations integrate sources, attribute concepts, and mark details
-  that require verification.
-- Voice profile applies when a sample or an explicit style definition exists.
-- Revision markup displays insertions and reformulations before preparing a
-  publishable version.
+- **Academic citations** activate when the text carries a bibliography,
+  quotations, or attributions. The module favors silent citation, refuses to
+  merge a source's terminology with the subject at hand, and marks missing
+  bibliographic data as `[VERIFY: …]` instead of inventing it.
+- **Voice profile** activates only when you supply a writing sample or an
+  explicit style definition. It extracts observable regularities and applies
+  them without copying distinctive phrases.
+- **Revision markup** activates when you want to approve changes before they
+  land. Insertions appear in `==highlighting==` and reformulations in collapsed
+  callouts, all of it stripped before the publishable version.
 
 ## Structure
 
-- `anti-ai-writing-tics/SKILL.md` defines activation, the operating workflow,
-  and completion criteria.
-- `anti-ai-writing-tics/scripts/panopticon.py` analyzes visible signals by
-  paragraph.
-- `anti-ai-writing-tics/references/nucleo-anti-tics.md` develops the permanent
-  rules and blacklist.
-- `anti-ai-writing-tics/references/citas-academicas.md` guides source integration
-  and verification.
-- `anti-ai-writing-tics/references/perfil-de-voz.md` explains how to extract and
-  apply a stylistic profile.
-- `anti-ai-writing-tics/references/marcado-revision.md` establishes the protocol
-  for visible changes and their cleanup.
-- `anti-ai-writing-tics/tests/fixtures/positive.md` collects cases that should
-  produce findings.
-- `anti-ai-writing-tics/tests/fixtures/negative.md` contains prose with no
-  detectable signals.
-- `anti-ai-writing-tics/tests/expected-positive.txt` stores the expected output
-  for the positive fixture.
+```text
+anti-ai-writing-tics/
+├── SKILL.md                      activation, workflow, completion criteria
+├── references/
+│   ├── anti-tics-core.md         permanent rules and the filler blacklist
+│   ├── academic-citations.md     source integration and verification
+│   ├── voice-profile.md          extracting and applying a style profile
+│   └── revision-markup.md        visible changes and their cleanup
+├── scripts/
+│   └── panopticon.py             per-paragraph signal counter
+└── tests/
+    ├── fixtures/positive.md      cases that should produce findings
+    ├── fixtures/negative.md      prose with no detectable signals
+    └── expected-positive.txt     expected output for the positive fixture
+```
 
 ## Using Panopticon
 
-From the repository root, run the complete analysis as follows.
+Point the script at any `.md` or `.txt` file:
 
 ```bash
-python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/positive.md
+python3 anti-ai-writing-tics/scripts/panopticon.py document.md
 ```
 
-The actual output for that file is:
+To scan only the last `N` content paragraphs:
+
+```bash
+python3 anti-ai-writing-tics/scripts/panopticon.py --section-only 5 document.md
+```
+
+Running it against the bundled positive fixture prints one line per flagged
+paragraph:
 
 ```text
 ¶03  colons:1  dashes:2  not-but:1  filler:1  | It was not a rupture, but rather an adjustment: the argumen…
 ¶05  colons:0  dashes:0  not-but:0  filler:1  | Ultimately, the third sample provides another filler phrase…
 ¶08  colons:0  dashes:0  not-but:1  filler:0  | It is not an exception; it is a consequence of the method.
 ¶09  colons:0  dashes:0  not-but:1  filler:0  | Rather than a flaw, this was a deliberate decision.
-¶10  colons:1  dashes:0  not-but:0  filler:0  | See (): an important conclusion follows.
-¶11  colons:0  dashes:0  not-but:0  filler:1  | The report boasts impressive numbers without identifying th…
-¶12  colons:0  dashes:0  not-but:0  filler:1  | The next section will delve into the surviving corresponden…
-¶13  colons:0  dashes:0  not-but:0  filler:1  | This framework claims to unlock the potential of the archiv…
-¶14  colons:0  dashes:0  not-but:2  filler:0  | It was not a rupture, but rather an adjustment, and not a c…
-¶15  colons:0  dashes:0  not-but:1  filler:0  | It is not negligence; it is strategy.
-¶16  colons:0  dashes:0  not-but:0  filler:1  | Her findings underscored a pattern nobody had previously de…
-¶17  colons:0  dashes:0  not-but:1  filler:0  | It was not a rupture but rather an adjustment.
-¶18  colons:0  dashes:0  not-but:1  filler:0  | This is not negligence; it is strategy.
-¶19  colons:0  dashes:0  not-but:1  filler:0  | It’s not a coincidence; it’s a pattern.
-¶20  colons:0  dashes:0  not-but:1  filler:0  | This is not negligence; it is, in fact, strategy.
-¶21  colons:0  dashes:0  not-but:1  filler:0  | It's not a fluke; it's a trend.
 ```
 
-To limit the analysis to the last `N` content paragraphs, use this variant.
+Those are the first four of several; the full expected output lives in
+`anti-ai-writing-tics/tests/expected-positive.txt`.
 
-```bash
-python3 anti-ai-writing-tics/scripts/panopticon.py --section-only N document.md
-```
+Each column counts one class of signal in that paragraph.
 
-Each line identifies a paragraph worth reviewing and shows its counts by
-category. Findings guide an editorial reading and do not act as a gate. A valid
-run returns code 0 even when it finds signals. Code 2 is reserved for usage
-errors (invalid or missing arguments) or file-reading errors (the file does not
-exist, has an invalid extension, or cannot be read or decoded). Headings are
-excluded from the automatic count and require manual review.
+| Column | Counts |
+|---|---|
+| `colons` | Colon characters, whatever their function |
+| `dashes` | Em dashes |
+| `not-but` | Binary antithesis constructions |
+| `filler` | Blacklisted phrases |
+
+### Reading the results
+
+Only paragraphs with findings get printed, so silence means the text is clean.
+The counts mark passages worth a second look and never act as a gate; do not
+chase zero colons or zero em dashes, since density and function matter more than
+the raw number. The antithesis matches for semicolons and sentence-opening
+constructions are heuristic and can miss or overfire on borderline cases.
+
+Headings are excluded from the automatic count, so colons in titles need a
+manual pass.
+
+A valid run exits with code 0 even when it reports findings. Code 2 is reserved
+for usage errors (invalid or missing arguments) and file-reading errors (the
+file does not exist, has an unsupported extension, or cannot be read or
+decoded).
 
 ## Tests
 
-Verify both fixtures from the repository root with these commands.
+Verify both fixtures from the repository root:
 
 ```bash
 diff -u anti-ai-writing-tics/tests/expected-positive.txt <(python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/positive.md)
 test -z "$(python3 anti-ai-writing-tics/scripts/panopticon.py anti-ai-writing-tics/tests/fixtures/negative.md)"
 ```
 
-Both commands finish with code 0 and print no output when the result matches the
+Both commands exit with code 0 and print nothing when the result matches the
 expectation.
