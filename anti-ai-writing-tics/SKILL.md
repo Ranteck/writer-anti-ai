@@ -104,7 +104,7 @@ Do not replace one filler phrase with another. Reconstruct the concrete
 relationship between sentences: cause, contrast, continuity, example,
 consequence, or a plain close.
 
-Read `references/nucleo-anti-tics.md` when reviewing a long section, resolving
+Read `references/anti-tics-core.md` when reviewing a long section, resolving
 uncertain cases, choosing a reformulation, or consulting the complete blacklist.
 
 ## Conditional submodules
@@ -121,7 +121,7 @@ Do not merge a source's terminology with the subject at hand as if the hybrid
 concept belonged to that source. Do not mechanically gloss every citation. Do
 not invent bibliographic data; insert `[VERIFY: pending detail or source]`.
 
-Read `references/citas-academicas.md` whenever this submodule is active.
+Read `references/academic-citations.md` whenever this submodule is active.
 
 ### Voice profile
 
@@ -134,7 +134,7 @@ accept another proportion if requested.
 Imitate high-level patterns without copying distinctive phrases. Ask for or mark
 the need for a larger sample when the evidence is insufficient.
 
-Read `references/perfil-de-voz.md` whenever this submodule is active.
+Read `references/voice-profile.md` whenever this submodule is active.
 
 ### Revision markup
 
@@ -151,7 +151,7 @@ collapsed callout and the new version below it:
 ```
 
 Treat markup as temporary scaffolding and remove it before publication or
-export. Read `references/marcado-revision.md` when this mode is requested.
+export. Read `references/revision-markup.md` when this mode is requested.
 
 ## Panopticon
 
@@ -198,12 +198,12 @@ cases, so they remain signals rather than gates.
 
 ## Resources
 
-- `references/nucleo-anti-tics.md`: detailed diagnosis, the complete
+- `references/anti-tics-core.md`: detailed diagnosis, the complete
   reformulation menu, the blacklist, and examples for the always-active core.
-- `references/citas-academicas.md`: source integration, attribution,
+- `references/academic-citations.md`: source integration, attribution,
   verification, and conceptual errors when working with sources.
-- `references/perfil-de-voz.md`: method for extracting and applying a voice
+- `references/voice-profile.md`: method for extracting and applying a voice
   profile.
-- `references/marcado-revision.md`: protocol for insertions, replacements, and
+- `references/revision-markup.md`: protocol for insertions, replacements, and
   cleanup of Markdown markup.
 - `scripts/panopticon.py`: portable per-paragraph counter.
