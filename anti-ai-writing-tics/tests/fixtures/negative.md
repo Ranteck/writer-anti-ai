@@ -18,3 +18,5 @@ The example ``not `X`, but rather Y: —`` does not add signals either.
 She prefers tea rather than coffee, which surprised her colleagues.
 
 She did not order tea, but rather than wait for coffee, she left the cafe.
+
+This is not the final draft; that is, revisions remain.

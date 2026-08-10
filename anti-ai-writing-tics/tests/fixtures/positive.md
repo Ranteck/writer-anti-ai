@@ -32,3 +32,13 @@ It was not a rupture, but rather an adjustment, and not a coincidence, but rathe
 It is not negligence; it is strategy.
 
 Her findings underscored a pattern nobody had previously described.
+
+It was not a rupture but rather an adjustment.
+
+This is not negligence; it is strategy.
+
+It’s not a coincidence; it’s a pattern.
+
+This is not negligence; it is, in fact, strategy.
+
+It's not a fluke; it's a trend.
